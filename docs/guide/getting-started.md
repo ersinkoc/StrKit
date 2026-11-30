@@ -26,17 +26,17 @@ pnpm add @oxog/strkit
 import { str } from '@oxog/strkit';
 
 // Case conversion
-str.camelCase('hello world');     // 'helloWorld'
-str.kebabCase('helloWorld');      // 'hello-world'
-str.titleCase('hello world');     // 'Hello World'
+str.case.camel('hello world');     // 'helloWorld'
+str.case.kebab('helloWorld');      // 'hello-world'
+str.case.title('hello world');     // 'Hello World'
 
 // Validation
-str.isEmail('test@example.com');  // true
-str.isUrl('https://example.com'); // true
+str.validate.email('test@example.com');  // true
+str.validate.url('https://example.com'); // true
 
 // Manipulation
-str.truncate('Hello World', 8);   // 'Hello...'
-str.reverse('hello');             // 'olleh'
+str.manipulation.truncate('Hello World', 8);   // 'Hello...'
+str.manipulation.reverse('hello');             // 'olleh'
 ```
 
 ### Using Direct Imports
@@ -100,7 +100,7 @@ StrKit is written in TypeScript and provides full type definitions out of the bo
 import { str, S, type StrKitChain } from '@oxog/strkit';
 
 // All methods are fully typed
-const result: string = str.camelCase('hello world');
+const result: string = str.case.camel('hello world');
 
 // Chain type is preserved
 const chain: StrKitChain = S('hello').camelCase();

@@ -27,9 +27,9 @@ describe('Coverage Gap Tests', () => {
       const badPlugin = {
         name: 'bad-plugin-null-methods-test',
         version: '1.0.0',
-        methods: null as any,
+        methods: null,
       };
-      expect(() => registerPlugin(badPlugin as StrKitPlugin)).toThrow(
+      expect(() => registerPlugin(badPlugin as unknown as StrKitPlugin)).toThrow(
         "Plugin 'bad-plugin-null-methods-test' must have a methods object"
       );
     });
@@ -38,9 +38,9 @@ describe('Coverage Gap Tests', () => {
       const badPlugin = {
         name: 'bad-plugin-string-methods-test',
         version: '1.0.0',
-        methods: 'not-an-object' as any,
+        methods: 'not-an-object',
       };
-      expect(() => registerPlugin(badPlugin as StrKitPlugin)).toThrow(
+      expect(() => registerPlugin(badPlugin as unknown as StrKitPlugin)).toThrow(
         "Plugin 'bad-plugin-string-methods-test' must have a methods object"
       );
     });
@@ -386,9 +386,8 @@ describe('Coverage Gap Tests', () => {
   });
 
   describe('Manipulation Plugin - edge cases', () => {
-    it('should handle wrap with custom break', () => {
-      const result = str.manipulation.wrap('hello world test string', 12);
-      expect(typeof result).toBe('string');
+    it('should wrap with distinct start and end strings', () => {
+      expect(str.manipulation.wrap('hello', '<', '>')).toBe('<hello>');
     });
 
     it('should handle insert with index', () => {

@@ -1,5 +1,9 @@
 import type { StrKitPlugin, StrKitKernel, StrKitConfig } from './types.js';
 import { localeManager } from './locale.js';
+import { str } from '../namespace.js';
+
+/** Names that must never become keys of the `str` namespace */
+const RESERVED_PLUGIN_NAMES = new Set(['__proto__', 'prototype', 'constructor']);
 
 /**
  * StrKit Kernel implementation
@@ -28,6 +32,14 @@ class StrKitKernelImpl implements StrKitKernel {
       const methodPath = `${plugin.name}.${name}`;
       this.methods.set(methodPath, fn as (...args: unknown[]) => unknown);
     }
+
+    // Expose the methods on the namespace API: str.<pluginName>.<method>()
+    Object.defineProperty(str, plugin.name, {
+      value: plugin.methods,
+      enumerable: true,
+      configurable: true,
+      writable: false,
+    });
 
     // Call init hook if exists
     if (plugin.init) {
@@ -95,6 +107,14 @@ class StrKitKernelImpl implements StrKitKernel {
     }
     if (this.plugins.has(plugin.name)) {
       throw new Error(`Plugin '${plugin.name}' is already registered`);
+    }
+    if (
+      RESERVED_PLUGIN_NAMES.has(plugin.name) ||
+      Object.prototype.hasOwnProperty.call(str, plugin.name)
+    ) {
+      throw new Error(
+        `Plugin name '${plugin.name}' is reserved (it would replace a built-in str.* namespace)`
+      );
     }
   }
 

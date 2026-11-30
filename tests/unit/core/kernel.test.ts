@@ -9,13 +9,17 @@ describe('StrKitKernel', () => {
 
   describe('kernel instance', () => {
     it('should have kernel methods', () => {
-      expect(kernel.register).toBeDefined();
-      expect(kernel.hasPlugin).toBeDefined();
-      expect(kernel.getPlugins).toBeDefined();
-      expect(kernel.getMethod).toBeDefined();
-      expect(kernel.getPluginMethods).toBeDefined();
-      expect(kernel.getLocale).toBeDefined();
-      expect(kernel.setLocale).toBeDefined();
+      for (const name of [
+        'register',
+        'hasPlugin',
+        'getPlugins',
+        'getMethod',
+        'getPluginMethods',
+        'getLocale',
+        'setLocale',
+      ] as const) {
+        expect(typeof kernel[name]).toBe('function');
+      }
     });
   });
 

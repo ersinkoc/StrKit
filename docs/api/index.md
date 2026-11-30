@@ -100,9 +100,9 @@ extract, extractAll
 All methods handle empty strings gracefully:
 
 ```typescript
-str.camelCase('');      // ''
-str.wordCount('');      // 0
-str.isEmail('');        // false
+str.case.camel('');      // ''
+str.analysis.wordCount('');      // 0
+str.validate.email('');        // false
 ```
 
 ### Null/Undefined Safety
@@ -110,8 +110,8 @@ str.isEmail('');        // false
 Methods treat `null` and `undefined` as empty strings:
 
 ```typescript
-str.trim(null);         // ''
-str.truncate(undefined, 10);  // ''
+str.manipulation.trim(null);         // ''
+str.manipulation.truncate(undefined, 10);  // ''
 ```
 
 ### Immutability
@@ -120,7 +120,7 @@ All operations return new strings, never mutating the original:
 
 ```typescript
 const original = 'hello';
-const upper = str.toUpperCase(original);
+const upper = str.case.upper(original);
 console.log(original);  // 'hello' (unchanged)
 console.log(upper);     // 'HELLO'
 ```

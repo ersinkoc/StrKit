@@ -5,6 +5,76 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-30
+
+### Fixed
+
+- **TypeScript ESM consumers had no types.** `exports["."].import.types` pointed at
+  `dist/index.d.mts`, which was never built; `import ... from '@oxog/strkit'` under
+  `moduleResolution: node16/nodenext/bundler` resolved to an implicit `any` (TS7016).
+- `setLocale()` had no effect: case conversion ignored the global locale.
+  `setLocale('tr'); str.case.upper('istanbul')` now returns `'İSTANBUL'` as documented.
+  The global locale is also used by `slugify`, `transliterate` and `ordinalize` when no
+  locale is passed.
+- `registerPlugin()` stored plugins but their methods were unreachable; they are now
+  available as `str.<pluginName>.<method>()` as documented. Plugin names that would replace
+  a built-in namespace (`case`, `format`, ...) or Object internals are rejected.
+- `StrKitPlugin.methods` rejected ordinary typed functions such as
+  `(s: string) => string` (the README plugin example did not compile).
+- `createPatch` merged consecutive added/removed lines into one line (`-c`,`-a` became
+  `-ca`), so `applyPatch(a, createPatch(f, a, b))` rarely produced `b`. Patches now use
+  proper hunks with 3 lines of context (accepted by GNU `patch`); `applyPatch` treats hunk
+  body lines starting with `---`/`+++` as content; `reversePatch` swaps hunk ranges.
+- Unicode: `reverse` no longer breaks flags, ZWJ emoji and combining marks; `truncate` never
+  cuts a surrogate pair or emoji sequence; `pad*` measure grapheme clusters and cut
+  multi-character fills to size (`padStart('5', 3, 'ab')` was `'abab5'`);
+  `charCount('👨‍👩‍👧‍👦')` is 1 as documented; `entropy`, `levenshtein`, `hamming`,
+  `jaroWinkler`, `lcs`, `dice`, `mask`/`unmask` and `sprintf('%c')` work on code points;
+  `byteSize` counts lone surrogates as 3 bytes like `TextEncoder`.
+- `truncate(..., { position: 'middle' })` appended the whole input when the right-hand part
+  was empty (`truncate('hello world', 4, { position: 'middle' })` was `'h...hello world'`).
+- `trim`/`trimStart`/`trimEnd` with characters built a regex character class, so `'a-z'`
+  was treated as a range (`trim('hello', 'a-z')` returned `''`).
+- Case conversion split camelCase boundaries only for ASCII letters (`ağaçÇiçek`) and kept
+  punctuation in identifiers (`camelCase('hello, world!')` was `'hello,World!'`).
+  `isUpperCase`/`isLowerCase` returned `false` for non-ASCII letters.
+- `slugify` deleted Cyrillic and most Greek text (`slugify('Привет мир')` was `''`), and
+  with `{ locale: 'tr' }` dropped a leading `I` (`'ISTANBUL'` became `'stanbul'`).
+  `latinise`/`transliterate` now handle Cyrillic, Greek (ISO 843) and any accented Latin
+  letter; `strict: true` no longer removes a custom separator.
+- `unescapeHtml` decoded twice (`&amp;lt;` became `<`), mangled astral numeric entities and
+  produced NUL for invalid code points; it now decodes in one pass.
+  `unescape(escape(s))` now round-trips strings containing a backslash followed by `n`.
+- `template('{{constructor}}', {})` printed `function Object() ...`; prototype members and
+  functions now render as an empty string.
+- `pluralize('constructor')` / `singularize('constructor')` returned the `Object` function and
+  `pluralize('__proto__')` threw; `frequency()` produced `"function Object()...1"` for the
+  word `constructor`.
+- `pluralize('cliff')` / `pluralize('staff')` returned `clifves` / `stafves`.
+- `formatCurrency` silently formatted invalid currency codes as US dollars; it now throws
+  the `RangeError` from `Intl.NumberFormat`.
+- Quadratic-time regexes (seconds of CPU on ~100 KB input) in `stripHtml`, `stripTags`,
+  `trim*` with characters, `sanitizeFilename`, camelCase splitting, `sprintf` and
+  `applyPatch`; all are linear now and covered by timed tests.
+- `import '@oxog/strkit/extend'` added enumerable properties to `String.prototype`, which
+  leaked into every `for...in` loop over a string.
+
+### Changed
+
+- `reverse`, `truncate`, `pad`, `padStart`, `padEnd`, `chars` and `charCount` count grapheme
+  clusters (user-perceived characters) instead of UTF-16 code units/code points. ASCII
+  results are unchanged.
+- Greek transliteration follows ISO 843: `β` → `v`, `η` → `i` (previously `b`, `h`).
+- Word splitting for case conversion drops punctuation and apostrophes.
+- `stripHtml` also removes `<script>`/`<style>` elements whose closing tag has attributes or
+  spaces (`</script >`).
+- Packaging: `exports` gained `./package.json`; `repository`/`bugs` URLs point to
+  `github.com/ersinkoc/StrKit`.
+
+### Deprecated
+
+- `StrKitPlugin.chainMethods`: it was never used by the `S()` chain.
+
 ## [1.0.0] - 2024-12-27
 
 ### Added

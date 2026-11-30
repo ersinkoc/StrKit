@@ -12,12 +12,12 @@ pluralize(input: string, count?: number, showCount?: boolean): string
 
 **Example:**
 ```typescript
-str.pluralize('cat');           // 'cats'
-str.pluralize('dog', 1);        // 'dog'
-str.pluralize('dog', 2);        // 'dogs'
-str.pluralize('cat', 5, true);  // '5 cats'
-str.pluralize('child');         // 'children'
-str.pluralize('person');        // 'people'
+str.plural.plural('cat');           // 'cats'
+str.plural.plural('dog', 1);        // 'dog'
+str.plural.plural('dog', 2);        // 'dogs'
+str.plural.plural('cat', 5, true);  // '5 cats'
+str.plural.plural('child');         // 'children'
+str.plural.plural('person');        // 'people'
 ```
 
 ## singularize
@@ -30,10 +30,10 @@ singularize(input: string): string
 
 **Example:**
 ```typescript
-str.singularize('cats');        // 'cat'
-str.singularize('dogs');        // 'dog'
-str.singularize('children');    // 'child'
-str.singularize('people');      // 'person'
+str.plural.singular('cats');        // 'cat'
+str.plural.singular('dogs');        // 'dog'
+str.plural.singular('children');    // 'child'
+str.plural.singular('people');      // 'person'
 ```
 
 ## isPlural / isSingular
@@ -47,10 +47,10 @@ isSingular(input: string): boolean
 
 **Example:**
 ```typescript
-str.isPlural('cats');           // true
-str.isPlural('cat');            // false
-str.isSingular('cat');          // true
-str.isSingular('cats');         // false
+str.plural.isPlural('cats');           // true
+str.plural.isPlural('cat');            // false
+str.plural.isSingular('cat');          // true
+str.plural.isSingular('cats');         // false
 ```
 
 ## addPluralRule
@@ -63,8 +63,8 @@ addPluralRule(singular: RegExp, plural: string): void
 
 **Example:**
 ```typescript
-str.addPluralRule(/^(ox)$/i, '$1en');
-str.pluralize('ox');  // 'oxen'
+str.plural.addRule(/^(ox)$/i, '$1en');
+str.plural.plural('ox');  // 'oxen'
 ```
 
 ## addIrregular
@@ -77,8 +77,8 @@ addIrregular(singular: string, plural: string): void
 
 **Example:**
 ```typescript
-str.addIrregular('goose', 'geese');
-str.pluralize('goose');  // 'geese'
+str.plural.addIrregular('goose', 'geese');
+str.plural.plural('goose');  // 'geese'
 ```
 
 ## addUncountable
@@ -91,6 +91,6 @@ addUncountable(word: string): void
 
 **Example:**
 ```typescript
-str.addUncountable('equipment');
-str.pluralize('equipment');  // 'equipment'
+str.plural.addUncountable('equipment');
+str.plural.plural('equipment');  // 'equipment'
 ```

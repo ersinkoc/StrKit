@@ -3,8 +3,29 @@
  * Provides methods for string manipulation operations
  */
 
-import { splitChars, reverseString, escapeRegExp, normalizeWhitespace } from '../../core/utils.js';
+import { splitChars, splitGraphemes, reverseString, normalizeWhitespace } from '../../core/utils.js';
 import type { TruncateOptions } from '../../core/types.js';
+
+/**
+ * Strip code points contained in `chars` from the start and/or end of `input`.
+ * Every code point of `chars` is treated literally (no ranges, no regex), and the
+ * scan is linear in the input length.
+ */
+function trimCodePoints(input: string, chars: string, fromStart: boolean, fromEnd: boolean): string {
+  const set = new Set(splitChars(chars));
+  const points = splitChars(input);
+  let startIndex = 0;
+  let endIndex = points.length;
+
+  if (fromStart) {
+    while (startIndex < endIndex && set.has(points[startIndex] ?? '')) startIndex++;
+  }
+  if (fromEnd) {
+    while (endIndex > startIndex && set.has(points[endIndex - 1] ?? '')) endIndex--;
+  }
+
+  return points.slice(startIndex, endIndex).join('');
+}
 
 /**
  * Trim whitespace or specified characters from both ends
@@ -18,9 +39,7 @@ export function trim(input: string, chars?: string): string {
     return input.trim();
   }
 
-  const escaped = escapeRegExp(chars);
-  const regex = new RegExp(`^[${escaped}]+|[${escaped}]+$`, 'g');
-  return input.replace(regex, '');
+  return trimCodePoints(input, chars, true, true);
 }
 
 /**
@@ -34,9 +53,7 @@ export function trimStart(input: string, chars?: string): string {
     return input.trimStart();
   }
 
-  const escaped = escapeRegExp(chars);
-  const regex = new RegExp(`^[${escaped}]+`);
-  return input.replace(regex, '');
+  return trimCodePoints(input, chars, true, false);
 }
 
 /**
@@ -50,46 +67,63 @@ export function trimEnd(input: string, chars?: string): string {
     return input.trimEnd();
   }
 
-  const escaped = escapeRegExp(chars);
-  const regex = new RegExp(`[${escaped}]+$`);
-  return input.replace(regex, '');
+  return trimCodePoints(input, chars, false, true);
 }
 
 /**
- * Pad string on both sides to reach target length
+ * Build `count` grapheme clusters of padding from the fill string
+ * (multi-character fills are repeated and cut to fit, like String#padStart).
+ */
+function buildPadding(fill: string, count: number): string {
+  if (count <= 0) return '';
+  const fillChars = splitGraphemes(fill);
+  if (fillChars.length === 0) return '';
+  let result = '';
+  for (let i = 0; i < count; i++) {
+    result += fillChars[i % fillChars.length] ?? '';
+  }
+  return result;
+}
+
+/**
+ * Pad string on both sides to reach target length.
+ * Lengths are measured in grapheme clusters (user-perceived characters).
  * @example pad('hello', 11, '-') // '---hello---'
  */
 export function pad(input: string, length: number, char: string = ' '): string {
   if (!input) input = '';
-  if (input.length >= length) return input;
+  const current = splitGraphemes(input).length;
+  if (current >= length) return input;
 
-  const totalPadding = length - input.length;
+  const totalPadding = length - current;
   const leftPadding = Math.floor(totalPadding / 2);
   const rightPadding = totalPadding - leftPadding;
 
-  return char.repeat(leftPadding) + input + char.repeat(rightPadding);
+  return buildPadding(char, leftPadding) + input + buildPadding(char, rightPadding);
 }
 
 /**
- * Pad string on start to reach target length
+ * Pad string on start to reach target length (measured in grapheme clusters)
  * @example padStart('5', 3, '0') // '005'
  */
 export function padStart(input: string, length: number, char: string = ' '): string {
   if (!input) input = '';
-  if (input.length >= length) return input;
+  const current = splitGraphemes(input).length;
+  if (current >= length) return input;
 
-  return char.repeat(length - input.length) + input;
+  return buildPadding(char, length - current) + input;
 }
 
 /**
- * Pad string on end to reach target length
+ * Pad string on end to reach target length (measured in grapheme clusters)
  * @example padEnd('5', 3, '0') // '500'
  */
 export function padEnd(input: string, length: number, char: string = ' '): string {
   if (!input) input = '';
-  if (input.length >= length) return input;
+  const current = splitGraphemes(input).length;
+  if (current >= length) return input;
 
-  return input + char.repeat(length - input.length);
+  return input + buildPadding(char, length - current);
 }
 
 /**
@@ -102,7 +136,8 @@ export function repeat(input: string, count: number): string {
 }
 
 /**
- * Reverse string (Unicode-aware)
+ * Reverse string by grapheme cluster (emoji sequences, flags and combining
+ * marks stay intact)
  * @example reverse('hello') // 'olleh'
  */
 export function reverse(input: string): string {
@@ -111,7 +146,9 @@ export function reverse(input: string): string {
 }
 
 /**
- * Truncate string with ellipsis
+ * Truncate string with ellipsis.
+ * `length` is the maximum result length in grapheme clusters, ellipsis included,
+ * so emoji sequences and surrogate pairs are never cut in half.
  * @example truncate('hello world', 8) // 'hello...'
  * @example truncate('hello world', 8, { position: 'middle' }) // 'hel...ld'
  */
@@ -121,30 +158,37 @@ export function truncate(
   options?: TruncateOptions
 ): string {
   if (!input) return '';
-  if (input.length <= length) return input;
+
+  const chars = splitGraphemes(input);
+  if (chars.length <= length) return input;
 
   const ellipsis = options?.ellipsis ?? '...';
+  const ellipsisChars = splitGraphemes(ellipsis);
   const position = options?.position ?? 'end';
 
-  if (length <= ellipsis.length) {
-    return ellipsis.slice(0, length);
+  if (length <= ellipsisChars.length) {
+    return ellipsisChars.slice(0, Math.max(0, length)).join('');
   }
 
-  const availableLength = length - ellipsis.length;
+  const availableLength = length - ellipsisChars.length;
 
   switch (position) {
     case 'start':
-      return ellipsis + input.slice(-availableLength);
+      return ellipsis + chars.slice(chars.length - availableLength).join('');
 
     case 'middle': {
       const leftLength = Math.ceil(availableLength / 2);
       const rightLength = Math.floor(availableLength / 2);
-      return input.slice(0, leftLength) + ellipsis + input.slice(-rightLength);
+      return (
+        chars.slice(0, leftLength).join('') +
+        ellipsis +
+        chars.slice(chars.length - rightLength).join('')
+      );
     }
 
     case 'end':
     default:
-      return input.slice(0, availableLength) + ellipsis;
+      return chars.slice(0, availableLength).join('') + ellipsis;
   }
 }
 
@@ -371,12 +415,13 @@ export function words(input: string): string[] {
 }
 
 /**
- * Split string into characters (Unicode-aware)
+ * Split string into grapheme clusters (user-perceived characters)
  * @example chars('hello') // ['h', 'e', 'l', 'l', 'o']
+ * @example chars('👨‍👩‍👧🇹🇷') // ['👨‍👩‍👧', '🇹🇷']
  */
 export function chars(input: string): string[] {
   if (!input) return [];
-  return splitChars(input);
+  return splitGraphemes(input);
 }
 
 // Export plugin

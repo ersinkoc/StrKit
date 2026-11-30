@@ -5,6 +5,15 @@
 
 import { splitWords, capitalizeFirst, lowercaseFirst } from '../../core/utils.js';
 import type { StrKitOptions } from '../../core/types.js';
+import { resolveLocale as resolveLocaleCode } from '../../core/locale.js';
+
+/**
+ * Resolve the locale for a case operation: the per-call `locale` option wins,
+ * otherwise the global locale set with `setLocale()` is used.
+ */
+function resolveLocale(options?: StrKitOptions): string | undefined {
+  return resolveLocaleCode(options?.locale);
+}
 
 /**
  * Convert string to camelCase
@@ -17,7 +26,7 @@ export function camelCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word, index) => {
@@ -39,7 +48,7 @@ export function kebabCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => (locale ? word.toLocaleLowerCase(locale) : word.toLowerCase()))
@@ -57,7 +66,7 @@ export function snakeCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => (locale ? word.toLocaleLowerCase(locale) : word.toLowerCase()))
@@ -75,7 +84,7 @@ export function pascalCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => {
@@ -96,7 +105,7 @@ export function titleCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => {
@@ -114,7 +123,7 @@ export function titleCase(input: string, options?: StrKitOptions): string {
 export function sentenceCase(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
   const lower = locale ? input.toLocaleLowerCase(locale) : input.toLowerCase();
 
   return capitalizeFirst(lower, locale);
@@ -131,7 +140,7 @@ export function constantCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => (locale ? word.toLocaleUpperCase(locale) : word.toUpperCase()))
@@ -149,7 +158,7 @@ export function dotCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => (locale ? word.toLocaleLowerCase(locale) : word.toLowerCase()))
@@ -167,7 +176,7 @@ export function pathCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => (locale ? word.toLocaleLowerCase(locale) : word.toLowerCase()))
@@ -185,7 +194,7 @@ export function headerCase(input: string, options?: StrKitOptions): string {
   const words = splitWords(input);
   if (words.length === 0) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
 
   return words
     .map((word) => {
@@ -202,7 +211,7 @@ export function headerCase(input: string, options?: StrKitOptions): string {
 export function swapCase(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
   const chars = [...input];
 
   return chars
@@ -226,7 +235,7 @@ export function swapCase(input: string, options?: StrKitOptions): string {
 export function toUpper(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
   return locale ? input.toLocaleUpperCase(locale) : input.toUpperCase();
 }
 
@@ -237,7 +246,7 @@ export function toUpper(input: string, options?: StrKitOptions): string {
 export function toLower(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  const locale = options?.locale;
+  const locale = resolveLocale(options);
   return locale ? input.toLocaleLowerCase(locale) : input.toLowerCase();
 }
 
@@ -248,7 +257,7 @@ export function toLower(input: string, options?: StrKitOptions): string {
 export function capitalize(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  return capitalizeFirst(input, options?.locale);
+  return capitalizeFirst(input, resolveLocale(options));
 }
 
 /**
@@ -258,7 +267,7 @@ export function capitalize(input: string, options?: StrKitOptions): string {
 export function decapitalize(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  return lowercaseFirst(input, options?.locale);
+  return lowercaseFirst(input, resolveLocale(options));
 }
 
 // Export all functions as a plugin

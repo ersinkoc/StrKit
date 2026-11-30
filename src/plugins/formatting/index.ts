@@ -5,7 +5,7 @@
 
 import type { TemplateOptions, CurrencyOptions, MaskOptions } from '../../core/types.js';
 import { getNestedProperty } from '../../core/utils.js';
-import { getLocaleData } from '../../core/locale.js';
+import { getLocaleData, resolveLocale } from '../../core/locale.js';
 
 /**
  * Template interpolation with nested property support
@@ -45,8 +45,10 @@ export function sprintf(format: string, ...args: unknown[]): string {
 
   let argIndex = 0;
 
+  // Width cannot start with 0 (a leading 0 is the zero-pad flag); keeping flags and
+  // width disjoint avoids quadratic backtracking on long runs of zeros.
   return format.replace(
-    /%([+\-0 #]*)(\d+)?(?:\.(\d+))?([sdifoxXbc%])/g,
+    /%([+\-0 #]*)([1-9]\d*)?(?:\.(\d+))?([sdifoxXbc%])/g,
     (_match, flags: string, widthStr: string, precisionStr: string, type: string) => {
       if (type === '%') return '%';
 
@@ -111,8 +113,13 @@ export function sprintf(format: string, ...args: unknown[]): string {
         }
 
         case 'c': {
-          const code = typeof arg === 'number' ? arg : (typeof arg === 'string' ? arg.charCodeAt(0) : 0);
-          result = String.fromCharCode(code);
+          const code =
+            typeof arg === 'number' ? arg : typeof arg === 'string' ? (arg.codePointAt(0) ?? 0) : 0;
+          // Full code point range (emoji etc.); invalid values become U+FFFD
+          result =
+            Number.isInteger(code) && code >= 0 && code <= 0x10ffff
+              ? String.fromCodePoint(code)
+              : '\uFFFD';
           break;
         }
 
@@ -149,13 +156,14 @@ export function mask(input: string, pattern: string, options?: MaskOptions): str
   if (!input || !pattern) return input ?? '';
 
   const maskChar = options?.maskChar ?? '#';
+  const inputChars = [...input];
   let inputIndex = 0;
   let result = '';
 
   for (const char of pattern) {
     if (char === maskChar) {
-      if (inputIndex < input.length) {
-        result += input[inputIndex];
+      if (inputIndex < inputChars.length) {
+        result += inputChars[inputIndex];
         inputIndex++;
       } else {
         break;
@@ -176,16 +184,18 @@ export function unmask(input: string, pattern: string, options?: MaskOptions): s
   if (!input || !pattern) return input ?? '';
 
   const maskChar = options?.maskChar ?? '#';
+  const inputChars = [...input];
+  const patternChars = [...pattern];
   let result = '';
   let patternIndex = 0;
 
-  for (let i = 0; i < input.length && patternIndex < pattern.length; i++) {
-    const patternChar = pattern[patternIndex];
+  for (let i = 0; i < inputChars.length && patternIndex < patternChars.length; i++) {
+    const patternChar = patternChars[patternIndex];
 
     if (patternChar === maskChar) {
-      result += input[i];
+      result += inputChars[i];
       patternIndex++;
-    } else if (input[i] === patternChar) {
+    } else if (inputChars[i] === patternChar) {
       patternIndex++;
     }
   }
@@ -202,6 +212,7 @@ export function unmask(input: string, pattern: string, options?: MaskOptions): s
 export function ordinalize(num: number, locale?: string): string {
   const absNum = Math.abs(Math.floor(num));
 
+  locale = resolveLocale(locale);
   if (locale) {
     const localeData = getLocaleData(locale);
     const { ordinals } = localeData;
@@ -240,33 +251,16 @@ export function ordinalize(num: number, locale?: string): string {
 }
 
 /**
- * Format number as currency
+ * Format number as currency.
+ * Invalid currency codes or locales throw a RangeError (from Intl.NumberFormat)
+ * instead of silently formatting the amount as dollars.
  * @example formatCurrency(1234.56, { locale: 'en-US', currency: 'USD' }) // '$1,234.56'
  */
 export function formatCurrency(amount: number, options?: CurrencyOptions): string {
   const locale = options?.locale ?? 'en-US';
   const currency = options?.currency ?? 'USD';
 
-  try {
-    const formatter = new Intl.NumberFormat(locale, {
-      style: 'currency',
-      currency,
-    });
-
-    let result = formatter.format(amount);
-
-    // Override symbol if provided
-    if (options?.symbol) {
-      // Get the currency symbol from formatted result and replace it
-      const parts = formatter.formatToParts(amount);
-      const currencyPart = parts.find((p) => p.type === 'currency');
-      if (currencyPart) {
-        result = result.replace(currencyPart.value, options.symbol);
-      }
-    }
-
-    return result;
-  } catch {
+  if (typeof Intl === 'undefined' || typeof Intl.NumberFormat !== 'function') {
     // Fallback for environments without Intl
     const localeData = getLocaleData(locale.split('-')[0] ?? 'en');
     const formatted = formatNumber(amount, {
@@ -274,8 +268,28 @@ export function formatCurrency(amount: number, options?: CurrencyOptions): strin
       thousands: localeData.numbers.thousands,
       decimal: localeData.numbers.decimal,
     });
-    return `${options?.symbol ?? '$'}${formatted}`;
+    const symbol = options?.symbol ?? (currency === 'USD' ? '$' : `${currency} `);
+    return `${symbol}${formatted}`;
   }
+
+  const formatter = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+  });
+
+  let result = formatter.format(amount);
+
+  // Override symbol if provided
+  if (options?.symbol) {
+    // Get the currency symbol from formatted result and replace it
+    const parts = formatter.formatToParts(amount);
+    const currencyPart = parts.find((p) => p.type === 'currency');
+    if (currencyPart) {
+      result = result.replace(currencyPart.value, options.symbol);
+    }
+  }
+
+  return result;
 }
 
 /**

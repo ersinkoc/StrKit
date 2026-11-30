@@ -14,10 +14,10 @@ trimEnd(input: string, chars?: string): string
 
 **Example:**
 ```typescript
-str.trim('  hello  ');              // 'hello'
-str.trim('***hello***', '*');       // 'hello'
-str.trimStart('  hello');           // 'hello'
-str.trimEnd('hello  ');             // 'hello'
+str.manipulation.trim('  hello  ');              // 'hello'
+str.manipulation.trim('***hello***', '*');       // 'hello'
+str.manipulation.trimStart('  hello');           // 'hello'
+str.manipulation.trimEnd('hello  ');             // 'hello'
 ```
 
 ## pad / padStart / padEnd
@@ -32,10 +32,10 @@ padEnd(input: string, length: number, char?: string): string
 
 **Example:**
 ```typescript
-str.pad('hello', 11);               // '   hello   '
-str.pad('hello', 11, '*');          // '***hello***'
-str.padStart('5', 3, '0');          // '005'
-str.padEnd('hello', 10, '.');       // 'hello.....'
+str.manipulation.pad('hello', 11);               // '   hello   '
+str.manipulation.pad('hello', 11, '*');          // '***hello***'
+str.manipulation.padStart('5', 3, '0');          // '005'
+str.manipulation.padEnd('hello', 10, '.');       // 'hello.....'
 ```
 
 ## reverse
@@ -48,8 +48,8 @@ reverse(input: string): string
 
 **Example:**
 ```typescript
-str.reverse('hello');               // 'olleh'
-str.reverse('👋🌍');                 // '🌍👋'
+str.manipulation.reverse('hello');               // 'olleh'
+str.manipulation.reverse('👋🌍');                 // '🌍👋'
 ```
 
 ## truncate
@@ -67,10 +67,10 @@ interface TruncateOptions {
 
 **Example:**
 ```typescript
-str.truncate('Hello World', 8);                    // 'Hello...'
-str.truncate('Hello World', 8, { ellipsis: '…' }); // 'Hello W…'
-str.truncate('Hello World', 8, { position: 'middle' });  // 'Hel...ld'
-str.truncate('Hello World', 8, { position: 'start' });   // '...World'
+str.manipulation.truncate('Hello World', 8);                    // 'Hello...'
+str.manipulation.truncate('Hello World', 8, { ellipsis: '…' }); // 'Hello W…'
+str.manipulation.truncate('Hello World', 8, { position: 'middle' });  // 'Hel...ld'
+str.manipulation.truncate('Hello World', 8, { position: 'start' });   // '...World'
 ```
 
 ## wrap / unwrap
@@ -84,10 +84,10 @@ unwrap(input: string, wrapper: string, end?: string): string
 
 **Example:**
 ```typescript
-str.wrap('hello', '"');             // '"hello"'
-str.wrap('hello', '<', '>');        // '<hello>'
-str.unwrap('"hello"', '"');         // 'hello'
-str.unwrap('<hello>', '<', '>');    // 'hello'
+str.manipulation.wrap('hello', '"');             // '"hello"'
+str.manipulation.wrap('hello', '<', '>');        // '<hello>'
+str.manipulation.unwrap('"hello"', '"');         // 'hello'
+str.manipulation.unwrap('<hello>', '<', '>');    // 'hello'
 ```
 
 ## insert / remove
@@ -101,9 +101,9 @@ remove(input: string, start: number, count: number): string
 
 **Example:**
 ```typescript
-str.insert('hello', 2, 'X');        // 'heXllo'
-str.insert('hello', 0, 'X');        // 'Xhello'
-str.remove('hello', 1, 2);          // 'hlo'
+str.manipulation.insert('hello', 2, 'X');        // 'heXllo'
+str.manipulation.insert('hello', 0, 'X');        // 'Xhello'
+str.manipulation.remove('hello', 1, 2);          // 'hlo'
 ```
 
 ## replaceAll
@@ -116,8 +116,8 @@ replaceAll(input: string, search: string | RegExp, replacement: string): string
 
 **Example:**
 ```typescript
-str.replaceAll('hello hello', 'hello', 'hi');  // 'hi hi'
-str.replaceAll('a1b2c3', /\d/g, 'X');          // 'aXbXcX'
+str.manipulation.replaceAll('hello hello', 'hello', 'hi');  // 'hi hi'
+str.manipulation.replaceAll('a1b2c3', /\d/g, 'X');          // 'aXbXcX'
 ```
 
 ## between / before / after
@@ -134,11 +134,11 @@ afterLast(input: string, search: string): string
 
 **Example:**
 ```typescript
-str.between('[hello]', '[', ']');   // 'hello'
-str.before('hello world', ' ');     // 'hello'
-str.after('hello world', ' ');      // 'world'
-str.beforeLast('a/b/c', '/');       // 'a/b'
-str.afterLast('a/b/c', '/');        // 'c'
+str.manipulation.between('[hello]', '[', ']');   // 'hello'
+str.manipulation.before('hello world', ' ');     // 'hello'
+str.manipulation.after('hello world', ' ');      // 'world'
+str.manipulation.beforeLast('a/b/c', '/');       // 'a/b'
+str.manipulation.afterLast('a/b/c', '/');        // 'c'
 ```
 
 ## append / prepend / surround
@@ -153,9 +153,9 @@ surround(input: string, wrapper: string): string
 
 **Example:**
 ```typescript
-str.append('hello', ' ', 'world');  // 'hello world'
-str.prepend('world', 'hello', ' '); // 'hello world'
-str.surround('hello', '*');         // '*hello*'
+str.manipulation.append('hello', ' ', 'world');  // 'hello world'
+str.manipulation.prepend('world', 'hello', ' '); // 'hello world'
+str.manipulation.surround('hello', '*');         // '*hello*'
 ```
 
 ## lines / words / chars
@@ -170,10 +170,10 @@ chars(input: string): string[]
 
 **Example:**
 ```typescript
-str.lines('a\nb\nc');               // ['a', 'b', 'c']
-str.words('hello world');           // ['hello', 'world']
-str.chars('abc');                   // ['a', 'b', 'c']
-str.chars('👋🌍');                   // ['👋', '🌍']
+str.manipulation.lines('a\nb\nc');               // ['a', 'b', 'c']
+str.manipulation.words('hello world');           // ['hello', 'world']
+str.manipulation.chars('abc');                   // ['a', 'b', 'c']
+str.manipulation.chars('👋🌍');                   // ['👋', '🌍']
 ```
 
 ## repeat
@@ -186,8 +186,8 @@ repeat(input: string, count: number): string
 
 **Example:**
 ```typescript
-str.repeat('ab', 3);                // 'ababab'
-str.repeat('-', 10);                // '----------'
+str.manipulation.repeat('ab', 3);                // 'ababab'
+str.manipulation.repeat('-', 10);                // '----------'
 ```
 
 ## collapseWhitespace
@@ -200,6 +200,6 @@ collapseWhitespace(input: string): string
 
 **Example:**
 ```typescript
-str.collapseWhitespace('hello   world');    // 'hello world'
-str.collapseWhitespace('hello\n\nworld');   // 'hello world'
+str.manipulation.collapseWhitespace('hello   world');    // 'hello world'
+str.manipulation.collapseWhitespace('hello\n\nworld');   // 'hello world'
 ```

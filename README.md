@@ -61,7 +61,7 @@ S('  Hello World  ')
   .trim()
   .camelCase()
   .truncate(8)
-  .value; // 'helloW...'
+  .value; // 'hello...' (8 characters including the ellipsis)
 
 // Immutable - each operation returns a new instance
 const a = S('hello');
@@ -125,10 +125,15 @@ str.validate.json('{"key":"value"}');         // true
 ```typescript
 str.sanitize.slugify('Hello World!');         // 'hello-world'
 str.sanitize.escapeHtml('<script>alert("xss")</script>');
-// '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'
+// '&lt;script&gt;alert(&quot;xss&quot;)&lt;&#x2F;script&gt;'
 str.sanitize.stripHtml('<p>Hello <b>World</b></p>');  // 'Hello World'
 str.sanitize.latinise('Héllo Wörld');         // 'Hello World'
+str.sanitize.slugify('Привет мир');           // 'privet-mir' (Cyrillic and Greek are transliterated)
 ```
+
+`stripHtml`/`stripTags` produce text, they are not HTML sanitizers; use `escapeHtml`
+before inserting untrusted text into HTML. `template` only reads the data object's own
+values (`{{constructor}}`, `{{__proto__}}` and functions render as an empty string).
 
 ### Formatting
 
@@ -199,6 +204,21 @@ str.search.countOccurrences('abracadabra', 'a'); // 5
 str.search.positions('abracadabra', 'a');        // [0, 3, 5, 7, 10]
 ```
 
+## Unicode
+
+Length-based operations work on grapheme clusters (user-perceived characters), so emoji
+sequences, flags and accented letters are never split:
+
+```typescript
+str.manipulation.reverse('👋🇹🇷');           // '🇹🇷👋'
+str.manipulation.truncate('😀😀😀😀😀', 4);   // '😀...'
+str.analysis.charCount('👨‍👩‍👧‍👦');              // 1
+```
+
+`reverse`, `truncate`, `pad`/`padStart`/`padEnd`, `chars` and `charCount` count graphemes;
+similarity metrics count code points; `insert`/`remove` and `S().length` use UTF-16 indexes
+like native string methods.
+
 ## i18n Support
 
 ```typescript
@@ -206,6 +226,7 @@ import { setLocale, getLocale } from '@oxog/strkit';
 
 setLocale('tr');
 str.case.upper('istanbul');  // 'İSTANBUL'
+// The global locale is used by case conversion, slugify, transliterate and ordinalize
 
 // Per-operation locale
 str.case.upper('istanbul', { locale: 'en' });  // 'ISTANBUL'
@@ -243,7 +264,11 @@ const myPlugin = {
 };
 
 registerPlugin(myPlugin);
+
+str.myPlugin.reverse('abc'); // 'cba' (in TypeScript: (str as any).myPlugin)
 ```
+
+Plugin names that collide with a built-in namespace (`case`, `format`, ...) are rejected.
 
 ## TypeScript
 
@@ -263,4 +288,4 @@ MIT - see [LICENSE](LICENSE) for details.
 ## Links
 
 - [Documentation](https://strkit.oxog.dev)
-- [GitHub Repository](https://github.com/ersinkoc/strkit)
+- [GitHub Repository](https://github.com/ersinkoc/StrKit)

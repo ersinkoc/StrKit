@@ -167,6 +167,9 @@ declare global {
   }
 }
 
+// Keys that were already enumerable before this module ran (normally none)
+const preexistingKeys = new Set(Object.keys(String.prototype));
+
 // Case methods
 String.prototype.camelCase = function (): string {
   return casePlugin.camelCase(this.toString());
@@ -580,5 +583,14 @@ String.prototype.isPlural = function (): boolean {
 String.prototype.isSingular = function (): boolean {
   return pluralizationPlugin.isSingular(this.toString());
 };
+
+// Assignment creates enumerable properties, which would leak into `for...in`
+// loops over strings; redefine the added methods as non-enumerable like the
+// built-in ones.
+for (const name of Object.keys(String.prototype)) {
+  if (!preexistingKeys.has(name)) {
+    Object.defineProperty(String.prototype, name, { enumerable: false });
+  }
+}
 
 export {};

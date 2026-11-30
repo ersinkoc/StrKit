@@ -133,3 +133,15 @@ export function getAvailableLocales(): string[] {
 export function getLocaleData(code?: string): StrKitLocale {
   return localeManager.get(code);
 }
+
+/**
+ * Resolve the locale for a locale-aware operation: an explicit (non-empty)
+ * locale wins, otherwise the global locale set with `setLocale()` applies.
+ * Returns `undefined` for the default English locale so callers can keep
+ * their locale-independent fast path.
+ */
+export function resolveLocale(explicit?: string): string | undefined {
+  if (explicit !== undefined && explicit !== '') return explicit;
+  const current = localeManager.getLocale();
+  return current === 'en' ? undefined : current;
+}

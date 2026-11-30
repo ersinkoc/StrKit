@@ -13,10 +13,10 @@ unescapeHtml(input: string): string
 
 **Example:**
 ```typescript
-str.escapeHtml('<script>alert("xss")</script>');
+str.sanitize.escapeHtml('<script>alert("xss")</script>');
 // '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'
 
-str.unescapeHtml('&lt;div&gt;');  // '<div>'
+str.sanitize.unescapeHtml('&lt;div&gt;');  // '<div>'
 ```
 
 ## escape / unescape
@@ -30,9 +30,9 @@ unescape(input: string): string
 
 **Example:**
 ```typescript
-str.escape('Hello "World"');        // 'Hello \\"World\\"'
-str.escape('line1\nline2');         // 'line1\\nline2'
-str.unescape('Hello \\"World\\"');  // 'Hello "World"'
+str.sanitize.escape('Hello "World"');        // 'Hello \\"World\\"'
+str.sanitize.escape('line1\nline2');         // 'line1\\nline2'
+str.sanitize.unescape('Hello \\"World\\"');  // 'Hello "World"'
 ```
 
 ## escapeRegex
@@ -45,7 +45,7 @@ escapeRegex(input: string): string
 
 **Example:**
 ```typescript
-str.escapeRegex('a.b*c?');          // 'a\\.b\\*c\\?'
+str.sanitize.escapeRegex('a.b*c?');          // 'a\\.b\\*c\\?'
 ```
 
 ## slugify
@@ -65,10 +65,10 @@ interface SlugifyOptions {
 
 **Example:**
 ```typescript
-str.slugify('Hello World!');        // 'hello-world'
-str.slugify('Héllo Wörld');         // 'hello-world'
-str.slugify('Türkçe İçerik');       // 'turkce-icerik'
-str.slugify('Hello World', { separator: '_' });  // 'hello_world'
+str.sanitize.slugify('Hello World!');        // 'hello-world'
+str.sanitize.slugify('Héllo Wörld');         // 'hello-world'
+str.sanitize.slugify('Türkçe İçerik');       // 'turkce-icerik'
+str.sanitize.slugify('Hello World', { separator: '_' });  // 'hello_world'
 ```
 
 ## sanitizeFilename
@@ -81,7 +81,7 @@ sanitizeFilename(input: string): string
 
 **Example:**
 ```typescript
-str.sanitizeFilename('file<>:"/\\|?*.txt');  // 'file.txt'
+str.sanitize.filename('file<>:"/\\|?*.txt');  // 'file.txt'
 ```
 
 ## stripHtml / stripTags
@@ -95,8 +95,8 @@ stripTags(input: string, allowed?: string[]): string
 
 **Example:**
 ```typescript
-str.stripHtml('<p>Hello <b>World</b></p>');  // 'Hello World'
-str.stripTags('<p>Hello <b>World</b></p>', ['p']);  // '<p>Hello World</p>'
+str.sanitize.stripHtml('<p>Hello <b>World</b></p>');  // 'Hello World'
+str.sanitize.stripTags('<p>Hello <b>World</b></p>', ['p']);  // '<p>Hello World</p>'
 ```
 
 ## clean
@@ -109,7 +109,7 @@ clean(input: string): string
 
 **Example:**
 ```typescript
-str.clean('hello   world\n\ntest');  // 'hello world test'
+str.sanitize.clean('hello   world\n\ntest');  // 'hello world test'
 ```
 
 ## latinise
@@ -122,9 +122,9 @@ latinise(input: string): string
 
 **Example:**
 ```typescript
-str.latinise('Héllo Wörld');        // 'Hello World'
-str.latinise('Cześć');              // 'Czesc'
-str.latinise('Türkçe');             // 'Turkce'
+str.sanitize.latinise('Héllo Wörld');        // 'Hello World'
+str.sanitize.latinise('Cześć');              // 'Czesc'
+str.sanitize.latinise('Türkçe');             // 'Turkce'
 ```
 
 ## transliterate
@@ -137,6 +137,6 @@ transliterate(input: string, locale?: string): string
 
 **Example:**
 ```typescript
-str.transliterate('Привет', 'ru');  // 'Privet'
-str.transliterate('Héllo');         // 'Hello' (falls back to latinise)
+str.sanitize.transliterate('Привет', 'ru');  // 'Privet'
+str.sanitize.transliterate('Héllo');         // 'Hello' (falls back to latinise)
 ```

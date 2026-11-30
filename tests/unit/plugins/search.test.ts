@@ -215,9 +215,9 @@ describe('Search Plugin', () => {
     it('should extract all with regex groups', () => {
       const result = extractAll('a1 b2 c3', /([a-z])(\d)/g);
       expect(result.length).toBe(3);
-      expect(result[0][0]).toBe('a1');
-      expect(result[0][1]).toBe('a');
-      expect(result[0][2]).toBe('1');
+      expect(result[0]?.[0]).toBe('a1');
+      expect(result[0]?.[1]).toBe('a');
+      expect(result[0]?.[2]).toBe('1');
     });
 
     it('should add global flag if missing', () => {

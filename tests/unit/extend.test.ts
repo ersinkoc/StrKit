@@ -420,8 +420,12 @@ describe('String Prototype Extensions', () => {
     });
 
     it('should diff with options', () => {
-      const result = 'abc'.diff('abd', { type: 'chars' });
-      expect(result.length).toBeGreaterThan(0);
+      const result = 'a b'.diff('a c', { granularity: 'word' });
+      expect(result).toEqual([
+        { type: 'equal', value: 'a ' },
+        { type: 'remove', value: 'b' },
+        { type: 'add', value: 'c' },
+      ]);
     });
   });
 

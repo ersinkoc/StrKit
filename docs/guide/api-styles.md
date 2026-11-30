@@ -9,9 +9,9 @@ The namespace API provides all methods under the `str` object:
 ```typescript
 import { str } from '@oxog/strkit';
 
-str.camelCase('hello world');
-str.isEmail('test@example.com');
-str.levenshtein('hello', 'hallo');
+str.case.camel('hello world');
+str.validate.email('test@example.com');
+str.similarity.levenshtein('hello', 'hallo');
 ```
 
 **Pros:**
@@ -120,5 +120,5 @@ const name = camelCase('hello world');
 const formatted = S(name).append('!').value;
 
 // Use namespace for discovery
-const valid = str.isEmail(email);
+const valid = str.validate.email(email);
 ```

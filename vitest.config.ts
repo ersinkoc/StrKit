@@ -8,13 +8,15 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
+      reportsDirectory: './coverage',
       include: ['src/**/*.ts'],
       exclude: ['src/**/*.d.ts', 'src/**/*.test.ts'],
+      // Kept just under the measured coverage so regressions fail CI
       thresholds: {
-        lines: 90,
-        functions: 70,
-        branches: 80,
-        statements: 90,
+        lines: 99.5,
+        functions: 99,
+        branches: 92,
+        statements: 99.5,
       },
     },
     typecheck: {

@@ -12,9 +12,9 @@ levenshtein(a: string, b: string): number
 
 **Example:**
 ```typescript
-str.levenshtein('hello', 'hallo');  // 1
-str.levenshtein('hello', 'hello');  // 0
-str.levenshtein('hello', 'world');  // 4
+str.similarity.levenshtein('hello', 'hallo');  // 1
+str.similarity.levenshtein('hello', 'hello');  // 0
+str.similarity.levenshtein('hello', 'world');  // 4
 ```
 
 ## levenshteinRatio
@@ -27,9 +27,9 @@ levenshteinRatio(a: string, b: string): number
 
 **Example:**
 ```typescript
-str.levenshteinRatio('hello', 'hello');  // 1
-str.levenshteinRatio('hello', 'hallo');  // 0.8
-str.levenshteinRatio('hello', '');       // 0
+str.similarity.levenshteinRatio('hello', 'hello');  // 1
+str.similarity.levenshteinRatio('hello', 'hallo');  // 0.8
+str.similarity.levenshteinRatio('hello', '');       // 0
 ```
 
 ## dice
@@ -42,9 +42,9 @@ dice(a: string, b: string): number
 
 **Example:**
 ```typescript
-str.dice('hello', 'hello');         // 1
-str.dice('hello', 'hallo');         // 0.5
-str.dice('night', 'nacht');         // 0.25
+str.similarity.dice('hello', 'hello');         // 1
+str.similarity.dice('hello', 'hallo');         // 0.5
+str.similarity.dice('night', 'nacht');         // 0.25
 ```
 
 ## jaroWinkler
@@ -57,9 +57,9 @@ jaroWinkler(a: string, b: string): number
 
 **Example:**
 ```typescript
-str.jaroWinkler('hello', 'hello');  // 1
-str.jaroWinkler('hello', 'hallo');  // 0.88
-str.jaroWinkler('MARTHA', 'MARHTA'); // 0.961
+str.similarity.jaroWinkler('hello', 'hello');  // 1
+str.similarity.jaroWinkler('hello', 'hallo');  // 0.88
+str.similarity.jaroWinkler('MARTHA', 'MARHTA'); // 0.961
 ```
 
 ## hamming
@@ -72,9 +72,9 @@ hamming(a: string, b: string): number
 
 **Example:**
 ```typescript
-str.hamming('hello', 'hallo');      // 1
-str.hamming('hello', 'world');      // 4
-str.hamming('abc', 'abc');          // 0
+str.similarity.hamming('hello', 'hallo');      // 1
+str.similarity.hamming('hello', 'world');      // 4
+str.similarity.hamming('abc', 'abc');          // 0
 ```
 
 ## cosine
@@ -87,9 +87,9 @@ cosine(a: string, b: string): number
 
 **Example:**
 ```typescript
-str.cosine('hello world', 'hello world');  // 1
-str.cosine('hello world', 'world hello');  // 1 (order independent)
-str.cosine('hello', 'goodbye');            // 0
+str.similarity.cosine('hello world', 'hello world');  // 1
+str.similarity.cosine('hello world', 'world hello');  // 1 (order independent)
+str.similarity.cosine('hello', 'goodbye');            // 0
 ```
 
 ## similarity

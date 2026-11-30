@@ -7,11 +7,13 @@ import type { SimilarityOptions, MatchResult } from '../../core/types.js';
 import { createBigrams, tokenize } from '../../core/utils.js';
 
 /**
- * Calculate Levenshtein edit distance
+ * Calculate Levenshtein edit distance (counted in Unicode code points)
  * @example levenshtein('kitten', 'sitting') // 3
  */
-export function levenshtein(a: string, b: string): number {
-  if (a === b) return 0;
+export function levenshtein(aStr: string, bStr: string): number {
+  if (aStr === bStr) return 0;
+  const a = [...aStr];
+  const b = [...bStr];
   if (a.length === 0) return b.length;
   if (b.length === 0) return a.length;
 
@@ -51,7 +53,7 @@ export function levenshteinRatio(a: string, b: string): number {
   if (a === b) return 1;
   if (a.length === 0 && b.length === 0) return 1;
 
-  const maxLen = Math.max(a.length, b.length);
+  const maxLen = Math.max([...a].length, [...b].length);
   if (maxLen === 0) return 1;
 
   const distance = levenshtein(a, b);
@@ -91,8 +93,10 @@ export function dice(a: string, b: string): number {
  * Calculate Jaro-Winkler similarity
  * @example jaroWinkler('DWAYNE', 'DUANE') // ~0.84
  */
-export function jaroWinkler(a: string, b: string): number {
-  if (a === b) return 1;
+export function jaroWinkler(aStr: string, bStr: string): number {
+  if (aStr === bStr) return 1;
+  const a = [...aStr];
+  const b = [...bStr];
   if (a.length === 0 || b.length === 0) return 0;
 
   const matchWindow = Math.floor(Math.max(a.length, b.length) / 2) - 1;
@@ -141,10 +145,12 @@ export function jaroWinkler(a: string, b: string): number {
 }
 
 /**
- * Calculate Hamming distance (for equal-length strings)
+ * Calculate Hamming distance (for strings with the same number of code points)
  * @example hamming('karolin', 'kathrin') // 3
  */
-export function hamming(a: string, b: string): number {
+export function hamming(aStr: string, bStr: string): number {
+  const a = [...aStr];
+  const b = [...bStr];
   if (a.length !== b.length) {
     throw new Error('Hamming distance requires strings of equal length');
   }
@@ -208,7 +214,9 @@ export function cosine(a: string, b: string): number {
  * Find the longest common subsequence
  * @example lcs('ABCDGH', 'AEDFHR') // 'ADH'
  */
-export function lcs(a: string, b: string): string {
+export function lcs(aStr: string, bStr: string): string {
+  const a = [...aStr];
+  const b = [...bStr];
   if (a.length === 0 || b.length === 0) return '';
 
   // Build LCS table
@@ -227,13 +235,13 @@ export function lcs(a: string, b: string): string {
   }
 
   // Backtrack to find the actual subsequence
-  let result = '';
+  const result: string[] = [];
   let i = a.length;
   let j = b.length;
 
   while (i > 0 && j > 0) {
     if (a[i - 1] === b[j - 1]) {
-      result = a[i - 1] + result;
+      result.push(a[i - 1] ?? '');
       i--;
       j--;
     } else if ((dp[i - 1]?.[j] ?? 0) > (dp[i]?.[j - 1] ?? 0)) {
@@ -243,7 +251,7 @@ export function lcs(a: string, b: string): string {
     }
   }
 
-  return result;
+  return result.reverse().join('');
 }
 
 /**
@@ -251,7 +259,7 @@ export function lcs(a: string, b: string): string {
  * @example lcsLength('ABCDGH', 'AEDFHR') // 3
  */
 export function lcsLength(a: string, b: string): number {
-  return lcs(a, b).length;
+  return [...lcs(a, b)].length;
 }
 
 /**
@@ -267,9 +275,12 @@ export function similarity(a: string, b: string, options?: SimilarityOptions): n
       return dice(a, b);
     case 'jaroWinkler':
       return jaroWinkler(a, b);
-    case 'hamming':
-      if (a.length !== b.length) return 0;
-      return 1 - hamming(a, b) / a.length;
+    case 'hamming': {
+      const length = [...a].length;
+      if (length !== [...b].length) return 0;
+      if (length === 0) return 1;
+      return 1 - hamming(a, b) / length;
+    }
     case 'cosine':
       return cosine(a, b);
     default:

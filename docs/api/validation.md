@@ -12,10 +12,10 @@ isEmail(input: string): boolean
 
 **Example:**
 ```typescript
-str.isEmail('test@example.com');     // true
-str.isEmail('user.name+tag@example.co.uk');  // true
-str.isEmail('invalid');              // false
-str.isEmail('');                     // false
+str.validate.email('test@example.com');     // true
+str.validate.email('user.name+tag@example.co.uk');  // true
+str.validate.email('invalid');              // false
+str.validate.email('');                     // false
 ```
 
 ## isUrl
@@ -28,10 +28,10 @@ isUrl(input: string): boolean
 
 **Example:**
 ```typescript
-str.isUrl('https://example.com');    // true
-str.isUrl('http://localhost:3000');  // true
-str.isUrl('ftp://files.example.com');  // true
-str.isUrl('not a url');              // false
+str.validate.url('https://example.com');    // true
+str.validate.url('http://localhost:3000');  // true
+str.validate.url('ftp://files.example.com');  // true
+str.validate.url('not a url');              // false
 ```
 
 ## isUuid
@@ -44,9 +44,9 @@ isUuid(input: string, version?: 1 | 3 | 4 | 5): boolean
 
 **Example:**
 ```typescript
-str.isUuid('550e8400-e29b-41d4-a716-446655440000');  // true
-str.isUuid('550e8400-e29b-41d4-a716-446655440000', 4);  // true (UUID v4)
-str.isUuid('invalid');               // false
+str.validate.uuid('550e8400-e29b-41d4-a716-446655440000');  // true
+str.validate.uuid('550e8400-e29b-41d4-a716-446655440000', 4);  // true (UUID v4)
+str.validate.uuid('invalid');               // false
 ```
 
 ## isIp / isIpv4 / isIpv6
@@ -61,10 +61,10 @@ isIpv6(input: string): boolean
 
 **Example:**
 ```typescript
-str.isIp('192.168.1.1');            // true
+str.validate.ip('192.168.1.1');            // true
 str.isIpv4('192.168.1.1');          // true
 str.isIpv6('2001:0db8:85a3:0000:0000:8a2e:0370:7334');  // true
-str.isIp('::1');                    // true (IPv6 loopback)
+str.validate.ip('::1');                    // true (IPv6 loopback)
 ```
 
 ## isPhone
@@ -77,10 +77,10 @@ isPhone(input: string): boolean
 
 **Example:**
 ```typescript
-str.isPhone('+1-555-555-5555');     // true
-str.isPhone('(555) 555-5555');      // true
-str.isPhone('+44 20 7946 0958');    // true
-str.isPhone('invalid');             // false
+str.validate.phone('+1-555-555-5555');     // true
+str.validate.phone('(555) 555-5555');      // true
+str.validate.phone('+44 20 7946 0958');    // true
+str.validate.phone('invalid');             // false
 ```
 
 ## isCreditCard
@@ -93,9 +93,9 @@ isCreditCard(input: string): boolean
 
 **Example:**
 ```typescript
-str.isCreditCard('4111111111111111');  // true (Visa test)
-str.isCreditCard('5500000000000004');  // true (Mastercard test)
-str.isCreditCard('1234567890123456');  // false
+str.validate.creditCard('4111111111111111');  // true (Visa test)
+str.validate.creditCard('5500000000000004');  // true (Mastercard test)
+str.validate.creditCard('1234567890123456');  // false
 ```
 
 ## isEmpty / isBlank
@@ -109,11 +109,11 @@ isBlank(input: string): boolean
 
 **Example:**
 ```typescript
-str.isEmpty('');                    // true
-str.isEmpty('   ');                 // false
-str.isBlank('');                    // true
-str.isBlank('   ');                 // true
-str.isBlank('\t\n');                // true
+str.validate.empty('');                    // true
+str.validate.empty('   ');                 // false
+str.validate.blank('');                    // true
+str.validate.blank('   ');                 // true
+str.validate.blank('\t\n');                // true
 ```
 
 ## isAlpha / isNumeric / isAlphanumeric
@@ -128,11 +128,11 @@ isAlphanumeric(input: string): boolean
 
 **Example:**
 ```typescript
-str.isAlpha('hello');               // true
-str.isAlpha('hello123');            // false
-str.isNumeric('12345');             // true
-str.isNumeric('12.34');             // false (no decimals)
-str.isAlphanumeric('hello123');     // true
+str.validate.alpha('hello');               // true
+str.validate.alpha('hello123');            // false
+str.validate.numeric('12345');             // true
+str.validate.numeric('12.34');             // false (no decimals)
+str.validate.alphanumeric('hello123');     // true
 ```
 
 ## isHex
@@ -145,10 +145,10 @@ isHex(input: string): boolean
 
 **Example:**
 ```typescript
-str.isHex('ff00ff');                // true
-str.isHex('FF00FF');                // true
-str.isHex('#ff00ff');               // false (has #)
-str.isHex('ghijkl');                // false
+str.validate.hex('ff00ff');                // true
+str.validate.hex('FF00FF');                // true
+str.validate.hex('#ff00ff');               // false (has #)
+str.validate.hex('ghijkl');                // false
 ```
 
 ## isBase64
@@ -175,9 +175,9 @@ isJson(input: string): boolean
 
 **Example:**
 ```typescript
-str.isJson('{"key": "value"}');     // true
-str.isJson('[1, 2, 3]');            // true
-str.isJson('{invalid}');            // false
+str.validate.json('{"key": "value"}');     // true
+str.validate.json('[1, 2, 3]');            // true
+str.validate.json('{invalid}');            // false
 ```
 
 ## isUpperCase / isLowerCase
@@ -191,8 +191,8 @@ isLowerCase(input: string): boolean
 
 **Example:**
 ```typescript
-str.isUpperCase('HELLO');           // true
-str.isUpperCase('Hello');           // false
-str.isLowerCase('hello');           // true
-str.isLowerCase('Hello');           // false
+str.validate.upperCase('HELLO');           // true
+str.validate.upperCase('Hello');           // false
+str.validate.lowerCase('hello');           // true
+str.validate.lowerCase('Hello');           // false
 ```

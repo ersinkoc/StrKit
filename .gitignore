@@ -31,3 +31,4 @@ npm-debug.log*
 # Misc
 *.tgz
 .cache/
+*.timestamp-*.mjs

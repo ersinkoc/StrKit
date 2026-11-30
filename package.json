@@ -1,16 +1,16 @@
 {
   "name": "@oxog/strkit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The ultimate zero-dependency string manipulation toolkit for JavaScript/TypeScript. 115+ methods across 10 categories with 4 flexible API styles, i18n support, and micro-kernel plugin architecture.",
   "author": "ersinkoc",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ersinkoc/strkit"
+    "url": "git+https://github.com/ersinkoc/StrKit.git"
   },
   "homepage": "https://strkit.oxog.dev",
   "bugs": {
-    "url": "https://github.com/ersinkoc/strkit/issues"
+    "url": "https://github.com/ersinkoc/StrKit/issues"
   },
   "keywords": [
     "string",
@@ -38,7 +38,7 @@
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/index.d.mts",
+        "types": "./dist/index.d.ts",
         "default": "./dist/index.mjs"
       },
       "require": {
@@ -48,14 +48,15 @@
     },
     "./extend": {
       "import": {
-        "types": "./dist/extend.d.mts",
+        "types": "./dist/extend.d.ts",
         "default": "./dist/extend.mjs"
       },
       "require": {
         "types": "./dist/extend.d.cts",
         "default": "./dist/extend.cjs"
       }
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
@@ -63,9 +64,9 @@
   "sideEffects": [
     "./dist/extend.mjs",
     "./dist/extend.cjs",
-    "./src/locales/index.ts",
     "./dist/chunk-*.mjs",
-    "./dist/chunk-*.cjs"
+    "./dist/chunk-*.cjs",
+    "./src/locales/index.ts"
   ],
   "engines": {
     "node": ">=16.0.0"
@@ -73,17 +74,19 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "test": "vitest",
-    "test:run": "vitest run",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint src --ext .ts",
-    "lint:fix": "eslint src --ext .ts --fix",
-    "format": "prettier --write \"src/**/*.ts\"",
-    "typecheck": "tsc --noEmit",
+    "test:package": "node scripts/check-package.mjs",
+    "lint": "eslint src tests --ext .ts --max-warnings=0",
+    "lint:fix": "eslint src tests --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "check": "npm run lint && npm run typecheck && npm run test:coverage",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "prepublishOnly": "npm run build && npm run test:run"
+    "prepublishOnly": "npm run check && npm run build && npm run test:package"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

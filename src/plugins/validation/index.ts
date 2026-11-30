@@ -253,10 +253,10 @@ export function isJson(input: string): boolean {
  */
 export function isUpperCase(input: string): boolean {
   if (!input) return false;
-  // Check if there are letters and all letters are uppercase
-  const hasLetters = /[a-zA-Z]/.test(input);
+  // Check if there are cased letters (any script) and all of them are uppercase
+  const hasLetters = /[\p{Lu}\p{Ll}\p{Lt}]/u.test(input);
   if (!hasLetters) return false;
-  return input === input.toUpperCase();
+  return !/[\p{Ll}\p{Lt}]/u.test(input);
 }
 
 /**
@@ -266,10 +266,10 @@ export function isUpperCase(input: string): boolean {
  */
 export function isLowerCase(input: string): boolean {
   if (!input) return false;
-  // Check if there are letters and all letters are lowercase
-  const hasLetters = /[a-zA-Z]/.test(input);
+  // Check if there are cased letters (any script) and all of them are lowercase
+  const hasLetters = /[\p{Lu}\p{Ll}\p{Lt}]/u.test(input);
   if (!hasLetters) return false;
-  return input === input.toLowerCase();
+  return !/[\p{Lu}\p{Lt}]/u.test(input);
 }
 
 /**

@@ -4,7 +4,7 @@
  */
 
 import type { AnalysisOptions, FrequencyResult } from '../../core/types.js';
-import { splitChars, getByteLength } from '../../core/utils.js';
+import { splitGraphemes, getByteLength } from '../../core/utils.js';
 
 /**
  * Count words in a string
@@ -19,8 +19,9 @@ export function wordCount(input: string): number {
 }
 
 /**
- * Count characters in a string
+ * Count characters (grapheme clusters) in a string
  * @example charCount('Hello') // 5
+ * @example charCount('👨‍👩‍👧‍👦') // 1
  * @example charCount('Hello World', { ignoreSpaces: true }) // 10
  */
 export function charCount(input: string, options?: AnalysisOptions): number {
@@ -36,8 +37,8 @@ export function charCount(input: string, options?: AnalysisOptions): number {
     str = str.replace(/[\r\n]/g, '');
   }
 
-  // Use Unicode-aware character count
-  return splitChars(str).length;
+  // Count user-perceived characters (grapheme clusters)
+  return splitGraphemes(str).length;
 }
 
 /**
@@ -102,14 +103,15 @@ export function byteSize(input: string): number {
 export function entropy(input: string): number {
   if (!input || input.length === 0) return 0;
 
-  // Calculate character frequencies
+  // Calculate code point frequencies
   const freq = new Map<string, number>();
+  let len = 0;
   for (const char of input) {
     freq.set(char, (freq.get(char) ?? 0) + 1);
+    len++;
   }
 
   // Calculate entropy
-  const len = input.length;
   let entropy = 0;
 
   for (const count of freq.values()) {
@@ -132,17 +134,22 @@ export function frequency(
   if (!input) return {};
 
   const type = options?.type ?? 'char';
-  const result: FrequencyResult = {};
+  const counts = new Map<string, number>();
+  const tokens = type === 'word' ? input.toLowerCase().split(/\s+/).filter(Boolean) : input;
 
-  if (type === 'word') {
-    const words = input.toLowerCase().split(/\s+/).filter(Boolean);
-    for (const word of words) {
-      result[word] = (result[word] ?? 0) + 1;
-    }
-  } else {
-    for (const char of input) {
-      result[char] = (result[char] ?? 0) + 1;
-    }
+  for (const token of tokens) {
+    counts.set(token, (counts.get(token) ?? 0) + 1);
+  }
+
+  // defineProperty keeps keys such as "__proto__" or "constructor" as plain data
+  const result: FrequencyResult = {};
+  for (const [token, count] of counts) {
+    Object.defineProperty(result, token, {
+      value: count,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
 
   return result;

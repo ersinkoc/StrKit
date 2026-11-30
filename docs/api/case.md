@@ -12,11 +12,11 @@ camelCase(input: string): string
 
 **Example:**
 ```typescript
-str.camelCase('hello world');     // 'helloWorld'
-str.camelCase('Hello World');     // 'helloWorld'
-str.camelCase('hello-world');     // 'helloWorld'
-str.camelCase('hello_world');     // 'helloWorld'
-str.camelCase('HelloWorld');      // 'helloWorld'
+str.case.camel('hello world');     // 'helloWorld'
+str.case.camel('Hello World');     // 'helloWorld'
+str.case.camel('hello-world');     // 'helloWorld'
+str.case.camel('hello_world');     // 'helloWorld'
+str.case.camel('HelloWorld');      // 'helloWorld'
 ```
 
 ## kebabCase
@@ -29,9 +29,9 @@ kebabCase(input: string): string
 
 **Example:**
 ```typescript
-str.kebabCase('helloWorld');      // 'hello-world'
-str.kebabCase('Hello World');     // 'hello-world'
-str.kebabCase('hello_world');     // 'hello-world'
+str.case.kebab('helloWorld');      // 'hello-world'
+str.case.kebab('Hello World');     // 'hello-world'
+str.case.kebab('hello_world');     // 'hello-world'
 ```
 
 ## snakeCase
@@ -44,9 +44,9 @@ snakeCase(input: string): string
 
 **Example:**
 ```typescript
-str.snakeCase('helloWorld');      // 'hello_world'
-str.snakeCase('Hello World');     // 'hello_world'
-str.snakeCase('hello-world');     // 'hello_world'
+str.case.snake('helloWorld');      // 'hello_world'
+str.case.snake('Hello World');     // 'hello_world'
+str.case.snake('hello-world');     // 'hello_world'
 ```
 
 ## pascalCase
@@ -59,9 +59,9 @@ pascalCase(input: string): string
 
 **Example:**
 ```typescript
-str.pascalCase('hello world');    // 'HelloWorld'
-str.pascalCase('hello-world');    // 'HelloWorld'
-str.pascalCase('helloWorld');     // 'HelloWorld'
+str.case.pascal('hello world');    // 'HelloWorld'
+str.case.pascal('hello-world');    // 'HelloWorld'
+str.case.pascal('helloWorld');     // 'HelloWorld'
 ```
 
 ## titleCase
@@ -74,9 +74,9 @@ titleCase(input: string): string
 
 **Example:**
 ```typescript
-str.titleCase('hello world');     // 'Hello World'
-str.titleCase('helloWorld');      // 'Hello World'
-str.titleCase('the quick brown fox');  // 'The Quick Brown Fox'
+str.case.title('hello world');     // 'Hello World'
+str.case.title('helloWorld');      // 'Hello World'
+str.case.title('the quick brown fox');  // 'The Quick Brown Fox'
 ```
 
 ## sentenceCase
@@ -89,8 +89,8 @@ sentenceCase(input: string): string
 
 **Example:**
 ```typescript
-str.sentenceCase('hello world');  // 'Hello world'
-str.sentenceCase('HELLO WORLD');  // 'Hello world'
+str.case.sentence('hello world');  // 'Hello world'
+str.case.sentence('HELLO WORLD');  // 'Hello world'
 ```
 
 ## constantCase
@@ -103,8 +103,8 @@ constantCase(input: string): string
 
 **Example:**
 ```typescript
-str.constantCase('hello world');  // 'HELLO_WORLD'
-str.constantCase('helloWorld');   // 'HELLO_WORLD'
+str.case.constant('hello world');  // 'HELLO_WORLD'
+str.case.constant('helloWorld');   // 'HELLO_WORLD'
 ```
 
 ## dotCase
@@ -117,8 +117,8 @@ dotCase(input: string): string
 
 **Example:**
 ```typescript
-str.dotCase('helloWorld');        // 'hello.world'
-str.dotCase('Hello World');       // 'hello.world'
+str.case.dot('helloWorld');        // 'hello.world'
+str.case.dot('Hello World');       // 'hello.world'
 ```
 
 ## pathCase
@@ -131,8 +131,8 @@ pathCase(input: string): string
 
 **Example:**
 ```typescript
-str.pathCase('helloWorld');       // 'hello/world'
-str.pathCase('Hello World');      // 'hello/world'
+str.case.path('helloWorld');       // 'hello/world'
+str.case.path('Hello World');      // 'hello/world'
 ```
 
 ## headerCase
@@ -145,8 +145,8 @@ headerCase(input: string): string
 
 **Example:**
 ```typescript
-str.headerCase('hello world');    // 'Hello-World'
-str.headerCase('helloWorld');     // 'Hello-World'
+str.case.header('hello world');    // 'Hello-World'
+str.case.header('helloWorld');     // 'Hello-World'
 ```
 
 ## swapCase
@@ -159,8 +159,8 @@ swapCase(input: string): string
 
 **Example:**
 ```typescript
-str.swapCase('Hello World');      // 'hELLO wORLD'
-str.swapCase('hELLO');            // 'Hello'
+str.case.swap('Hello World');      // 'hELLO wORLD'
+str.case.swap('hELLO');            // 'Hello'
 ```
 
 ## capitalize
@@ -173,8 +173,8 @@ capitalize(input: string): string
 
 **Example:**
 ```typescript
-str.capitalize('hello');          // 'Hello'
-str.capitalize('hello world');    // 'Hello world'
+str.case.capitalize('hello');          // 'Hello'
+str.case.capitalize('hello world');    // 'Hello world'
 ```
 
 ## decapitalize
@@ -187,8 +187,8 @@ decapitalize(input: string): string
 
 **Example:**
 ```typescript
-str.decapitalize('Hello');        // 'hello'
-str.decapitalize('HELLO');        // 'hELLO'
+str.case.decapitalize('Hello');        // 'hello'
+str.case.decapitalize('HELLO');        // 'hELLO'
 ```
 
 ## toUpperCase / toLowerCase
@@ -202,10 +202,10 @@ toLowerCase(input: string, locale?: string): string
 
 **Example:**
 ```typescript
-str.toUpperCase('hello');         // 'HELLO'
-str.toLowerCase('HELLO');         // 'hello'
+str.case.upper('hello');         // 'HELLO'
+str.case.lower('HELLO');         // 'hello'
 
 // Turkish locale
-str.toUpperCase('istanbul', 'tr');  // 'İSTANBUL'
-str.toLowerCase('ISTANBUL', 'tr');  // 'ıstanbul'
+str.case.upper('istanbul', 'tr');  // 'İSTANBUL'
+str.case.lower('ISTANBUL', 'tr');  // 'ıstanbul'
 ```

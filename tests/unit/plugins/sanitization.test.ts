@@ -306,10 +306,7 @@ describe('Sanitization Plugin', () => {
 
     it('should transliterate with locale', () => {
       // Russian characters should be transliterated
-      const result = transliterate('Привет', 'ru');
-      // If locale is loaded, it returns 'Privet'; otherwise falls back to input
-      // Just check it doesn't throw and returns a string
-      expect(typeof result).toBe('string');
+      expect(transliterate('Привет', 'ru')).toBe('Privet');
     });
 
     it('should handle empty string', () => {

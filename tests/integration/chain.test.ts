@@ -326,8 +326,8 @@ describe('Chain API (S)', () => {
 
     it('should support normalize', () => {
       // normalize uses Unicode NFC normalization
-      const result = S('café').normalize().value;
-      expect(typeof result).toBe('string');
+      const result = S('cafe\u0301').normalize().value;
+      expect(result).toBe('caf\u00e9');
     });
 
     it('should support latinise', () => {

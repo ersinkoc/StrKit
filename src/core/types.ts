@@ -210,10 +210,16 @@ export interface StrKitPlugin {
   name: string;
   /** Plugin version (semver) */
   version: string;
-  /** Methods provided by the plugin */
-  methods: Record<string, (...args: unknown[]) => unknown>;
-  /** Chain methods for S() API */
-  chainMethods?: Record<string, (...args: unknown[]) => unknown>;
+  /**
+   * Methods provided by the plugin. After `registerPlugin()` they are available
+   * as `str[pluginName][methodName]`. Any function signature is accepted.
+   */
+  methods: Record<string, (...args: never[]) => unknown>;
+  /**
+   * @deprecated Not used: StrKit never attached these to the `S()` chain.
+   * Kept only so existing plugin objects keep compiling.
+   */
+  chainMethods?: Record<string, (...args: never[]) => unknown>;
   /** Initialization function called when plugin is registered */
   init?: (kernel: StrKitKernel) => void;
   /** Dependencies on other plugins */

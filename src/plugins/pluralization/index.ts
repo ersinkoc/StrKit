@@ -32,7 +32,7 @@ const pluralRules: Array<[RegExp, string]> = [
   [/([^aeiou])y$/i, '$1ies'],
 
   // Words ending in -f or -fe -> -ves
-  [/(?:([^f])fe|([lrf])f)$/i, '$1$2ves'],
+  [/(?:([^f])fe|([lr])f)$/i, '$1$2ves'],
 
   // Words ending in -o (preceded by consonant) -> -oes
   [/(hero|potato|tomato|echo|embargo|torpedo|veto|volcano|mosquito)$/i, '$1es'],
@@ -99,6 +99,14 @@ const reversedIrregulars: Record<string, string> = Object.fromEntries(
 );
 
 /**
+ * Own-property lookup, so words like "constructor" or "__proto__" are never
+ * resolved through Object.prototype
+ */
+function lookup(table: Record<string, string>, key: string): string | undefined {
+  return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+}
+
+/**
  * Words that don't change in plural form
  */
 const uncountables: Set<string> = new Set([
@@ -136,8 +144,8 @@ const uncountables: Set<string> = new Set([
  * Custom rules added at runtime
  */
 const customPluralRules: Array<[RegExp, string]> = [];
-const customIrregulars: Record<string, string> = {};
-const customReversedIrregulars: Record<string, string> = {};
+const customIrregulars: Record<string, string> = Object.create(null) as Record<string, string>;
+const customReversedIrregulars: Record<string, string> = Object.create(null) as Record<string, string>;
 const customUncountables: Set<string> = new Set();
 
 /**
@@ -167,15 +175,10 @@ export function pluralize(
     return showCount ? `${count ?? ''} ${word}`.trim() : word;
   }
 
-  // Check custom irregulars first
-  if (customIrregulars[lowerWord]) {
-    const plural = preserveCase(word, customIrregulars[lowerWord]);
-    return showCount ? `${count ?? ''} ${plural}`.trim() : plural;
-  }
-
-  // Check built-in irregulars
-  if (irregulars[lowerWord]) {
-    const plural = preserveCase(word, irregulars[lowerWord]);
+  // Check custom irregulars first, then built-in ones
+  const irregular = lookup(customIrregulars, lowerWord) ?? lookup(irregulars, lowerWord);
+  if (irregular !== undefined) {
+    const plural = preserveCase(word, irregular);
     return showCount ? `${count ?? ''} ${plural}`.trim() : plural;
   }
 
@@ -213,14 +216,11 @@ export function singularize(word: string, _options?: StrKitOptions): string {
     return word;
   }
 
-  // Check custom reversed irregulars first
-  if (customReversedIrregulars[lowerWord]) {
-    return preserveCase(word, customReversedIrregulars[lowerWord]);
-  }
-
-  // Check built-in reversed irregulars
-  if (reversedIrregulars[lowerWord]) {
-    return preserveCase(word, reversedIrregulars[lowerWord]);
+  // Check custom reversed irregulars first, then built-in ones
+  const irregular =
+    lookup(customReversedIrregulars, lowerWord) ?? lookup(reversedIrregulars, lowerWord);
+  if (irregular !== undefined) {
+    return preserveCase(word, irregular);
   }
 
   // Apply singularization rules
@@ -249,7 +249,10 @@ export function isPlural(word: string, _options?: StrKitOptions): boolean {
   }
 
   // Check if it's an irregular plural
-  if (reversedIrregulars[lowerWord] || customReversedIrregulars[lowerWord]) {
+  if (
+    lookup(reversedIrregulars, lowerWord) !== undefined ||
+    lookup(customReversedIrregulars, lowerWord) !== undefined
+  ) {
     return true;
   }
 
@@ -274,7 +277,10 @@ export function isSingular(word: string, _options?: StrKitOptions): boolean {
   }
 
   // Check if it's an irregular singular
-  if (irregulars[lowerWord] || customIrregulars[lowerWord]) {
+  if (
+    lookup(irregulars, lowerWord) !== undefined ||
+    lookup(customIrregulars, lowerWord) !== undefined
+  ) {
     return true;
   }
 
@@ -316,7 +322,8 @@ function preserveCase(original: string, replacement: string): string {
     return replacement.toUpperCase();
   }
 
-  if (original[0] === original[0]?.toUpperCase()) {
+  const first = original.charAt(0);
+  if (first !== first.toLowerCase() && first === first.toUpperCase()) {
     return replacement.charAt(0).toUpperCase() + replacement.slice(1);
   }
 

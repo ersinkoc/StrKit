@@ -2,33 +2,34 @@
 
 Compare and diff strings.
 
+```typescript
+interface DiffResult {
+  type: 'equal' | 'add' | 'remove';
+  value: string;
+}
+```
+
 ## diffChars
 
-Diff by characters.
+Diff by characters (code points).
 
 ```typescript
 diffChars(a: string, b: string): DiffResult[]
-
-interface DiffResult {
-  value: string;
-  added?: boolean;
-  removed?: boolean;
-}
 ```
 
 **Example:**
 ```typescript
-str.diffChars('abc', 'abd');
+str.diff.diffChars('abc', 'abd');
 // [
-//   { value: 'ab' },
-//   { value: 'c', removed: true },
-//   { value: 'd', added: true }
+//   { type: 'equal', value: 'ab' },
+//   { type: 'remove', value: 'c' },
+//   { type: 'add', value: 'd' }
 // ]
 ```
 
 ## diffWords
 
-Diff by words.
+Diff by words (whitespace is kept with the surrounding tokens).
 
 ```typescript
 diffWords(a: string, b: string): DiffResult[]
@@ -36,11 +37,11 @@ diffWords(a: string, b: string): DiffResult[]
 
 **Example:**
 ```typescript
-str.diffWords('hello world', 'hello there');
+str.diff.diffWords('hello world', 'hello there');
 // [
-//   { value: 'hello ' },
-//   { value: 'world', removed: true },
-//   { value: 'there', added: true }
+//   { type: 'equal', value: 'hello ' },
+//   { type: 'remove', value: 'world' },
+//   { type: 'add', value: 'there' }
 // ]
 ```
 
@@ -54,43 +55,74 @@ diffLines(a: string, b: string): DiffResult[]
 
 **Example:**
 ```typescript
-str.diffLines('line1\nline2', 'line1\nline3');
+str.diff.diffLines('line1\nline2', 'line1\nline3');
 // [
-//   { value: 'line1\n' },
-//   { value: 'line2', removed: true },
-//   { value: 'line3', added: true }
+//   { type: 'equal', value: 'line1\n' },
+//   { type: 'remove', value: 'line2' },
+//   { type: 'add', value: 'line3' }
 // ]
 ```
 
 ## diff
 
-Generic diff with options.
+Generic diff with a granularity option.
 
 ```typescript
 diff(a: string, b: string, options?: DiffOptions): DiffResult[]
 
 interface DiffOptions {
-  type?: 'chars' | 'words' | 'lines';
+  granularity?: 'char' | 'word' | 'line'; // default: 'char'
 }
 ```
 
 **Example:**
 ```typescript
-str.diff('abc', 'abd', { type: 'chars' });
-str.diff('hello world', 'hello there', { type: 'words' });
+str.diff.diff('abc', 'abd', { granularity: 'char' });
+str.diff.diff('hello world', 'hello there', { granularity: 'word' });
 ```
 
-## patch
+## createPatch
 
-Apply diff to recreate string.
+Create a unified diff (3 lines of context per hunk), readable by `patch` and `git apply`.
 
 ```typescript
-patch(original: string, diff: DiffResult[]): string
+createPatch(fileName: string, oldStr: string, newStr: string): string
 ```
 
 **Example:**
 ```typescript
-const original = 'hello world';
-const changes = str.diffWords(original, 'hello there');
-str.patch(original, changes);  // 'hello there'
+str.diff.createPatch('file.txt', 'hello world', 'hello there');
+// --- a/file.txt
+// +++ b/file.txt
+// @@ -1,1 +1,1 @@
+// -hello world
+// +hello there
+```
+
+## applyPatch
+
+Apply a unified diff to a string.
+
+```typescript
+applyPatch(input: string, patch: string): string
+```
+
+**Example:**
+```typescript
+const patch = str.diff.createPatch('file.txt', 'hello world', 'hello there');
+str.diff.applyPatch('hello world', patch); // 'hello there'
+```
+
+## reversePatch
+
+Swap the direction of a patch (additions become removals, hunk ranges are swapped).
+
+```typescript
+reversePatch(patch: string): string
+```
+
+**Example:**
+```typescript
+const patch = str.diff.createPatch('file.txt', 'hello world', 'hello there');
+str.diff.applyPatch('hello there', str.diff.reversePatch(patch)); // 'hello world'
 ```

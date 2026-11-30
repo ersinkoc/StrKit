@@ -12,9 +12,9 @@ wordCount(input: string): number
 
 **Example:**
 ```typescript
-str.wordCount('Hello world');           // 2
-str.wordCount('Hello, how are you?');   // 4
-str.wordCount('');                      // 0
+str.analysis.wordCount('Hello world');           // 2
+str.analysis.wordCount('Hello, how are you?');   // 4
+str.analysis.wordCount('');                      // 0
 ```
 
 ## charCount
@@ -32,10 +32,10 @@ interface AnalysisOptions {
 
 **Example:**
 ```typescript
-str.charCount('Hello');                 // 5
-str.charCount('Hello World');           // 11
-str.charCount('Hello World', { ignoreSpaces: true });  // 10
-str.charCount('👋🌍');                   // 2
+str.analysis.charCount('Hello');                 // 5
+str.analysis.charCount('Hello World');           // 11
+str.analysis.charCount('Hello World', { ignoreSpaces: true });  // 10
+str.analysis.charCount('👋🌍');                   // 2
 ```
 
 ## lineCount
@@ -48,8 +48,8 @@ lineCount(input: string): number
 
 **Example:**
 ```typescript
-str.lineCount('line1\nline2\nline3');   // 3
-str.lineCount('single line');           // 1
+str.analysis.lineCount('line1\nline2\nline3');   // 3
+str.analysis.lineCount('single line');           // 1
 ```
 
 ## sentenceCount
@@ -62,7 +62,7 @@ sentenceCount(input: string): number
 
 **Example:**
 ```typescript
-str.sentenceCount('Hello. How are you? Fine!');  // 3
+str.analysis.sentenceCount('Hello. How are you? Fine!');  // 3
 ```
 
 ## paragraphCount
@@ -75,7 +75,7 @@ paragraphCount(input: string): number
 
 **Example:**
 ```typescript
-str.paragraphCount('Para 1\n\nPara 2');  // 2
+str.analysis.paragraphCount('Para 1\n\nPara 2');  // 2
 ```
 
 ## byteSize
@@ -88,10 +88,10 @@ byteSize(input: string): number
 
 **Example:**
 ```typescript
-str.byteSize('Hello');   // 5
-str.byteSize('ü');       // 2
-str.byteSize('你');      // 3
-str.byteSize('👋');      // 4
+str.analysis.byteSize('Hello');   // 5
+str.analysis.byteSize('ü');       // 2
+str.analysis.byteSize('你');      // 3
+str.analysis.byteSize('👋');      // 4
 ```
 
 ## entropy
@@ -104,9 +104,9 @@ entropy(input: string): number
 
 **Example:**
 ```typescript
-str.entropy('aaaa');     // 0 (no randomness)
-str.entropy('abcd');     // 2 (high randomness)
-str.entropy('password'); // ~2.75
+str.analysis.entropy('aaaa');     // 0 (no randomness)
+str.analysis.entropy('abcd');     // 2 (high randomness)
+str.analysis.entropy('password'); // ~2.75
 ```
 
 ## frequency
@@ -119,8 +119,8 @@ frequency(input: string, options?: { type?: 'char' | 'word' }): Record<string, n
 
 **Example:**
 ```typescript
-str.frequency('hello');  // { h: 1, e: 1, l: 2, o: 1 }
-str.frequency('hello world hello', { type: 'word' });  // { hello: 2, world: 1 }
+str.analysis.frequency('hello');  // { h: 1, e: 1, l: 2, o: 1 }
+str.analysis.frequency('hello world hello', { type: 'word' });  // { hello: 2, world: 1 }
 ```
 
 ## readingTime / speakingTime
@@ -134,7 +134,7 @@ speakingTime(input: string, options?: { wordsPerMinute?: number }): number
 
 **Example:**
 ```typescript
-str.readingTime(longText);    // Time in minutes (200 wpm default)
-str.speakingTime(longText);   // Time in minutes (150 wpm default)
-str.readingTime(longText, { wordsPerMinute: 250 });
+str.analysis.readingTime(longText);    // Time in minutes (200 wpm default)
+str.analysis.speakingTime(longText);   // Time in minutes (150 wpm default)
+str.analysis.readingTime(longText, { wordsPerMinute: 250 });
 ```
