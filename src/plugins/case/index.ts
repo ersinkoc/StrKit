@@ -116,22 +116,26 @@ export function titleCase(input: string, options?: StrKitOptions): string {
 }
 
 /**
- * Convert string to Sentence case. Words are split like the other case
- * conversions (spaces, separators and camelCase boundaries).
+ * Convert string to Sentence case. camelCase/PascalCase boundaries and `_`/`-`
+ * between words become spaces (as in the other case conversions); all other
+ * characters, punctuation and spacing are kept.
  * @example sentenceCase('hello world') // 'Hello world'
  * @example sentenceCase('HELLO WORLD') // 'Hello world'
  * @example sentenceCase('helloWorld') // 'Hello world'
+ * @example sentenceCase('Hello, world.') // 'Hello, world.'
  */
 export function sentenceCase(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
-  const words = splitWords(input);
-  if (words.length === 0) return '';
+  const spaced = input
+    // camelCase and PascalCase boundaries (same rules as splitWords)
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
+    .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
+    // `_` and `-` between words are word breaks
+    .replace(/(?<=[\p{L}\p{M}\p{N}])[_-]+(?=[\p{L}\p{M}\p{N}])/gu, ' ');
 
   const locale = resolveLocale(options);
-  const lower = words
-    .map((word) => (locale ? word.toLocaleLowerCase(locale) : word.toLowerCase()))
-    .join(' ');
+  const lower = locale ? spaced.toLocaleLowerCase(locale) : spaced.toLowerCase();
 
   return capitalizeFirst(lower, locale);
 }

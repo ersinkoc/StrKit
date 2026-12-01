@@ -117,12 +117,20 @@ describe('Case Plugin', () => {
       expect(sentenceCase('HELLO WORLD')).toBe('Hello world');
     });
 
-    it('splits camelCase and separators like the other case conversions', () => {
+    it('splits camelCase and _/- separators like the other case conversions', () => {
       expect(sentenceCase('helloWorld')).toBe('Hello world');
       expect(sentenceCase('HelloWorld')).toBe('Hello world');
+      expect(sentenceCase('hello_world')).toBe('Hello world');
       expect(sentenceCase('hello_world-fooBar')).toBe('Hello world foo bar');
       expect(sentenceCase('XMLHttpRequest')).toBe('Xml http request');
-      expect(sentenceCase('  --  ')).toBe('');
+    });
+
+    it('keeps punctuation, other characters and spacing as 1.1.0 did', () => {
+      expect(sentenceCase('Hello, world.')).toBe('Hello, world.');
+      expect(sentenceCase('HELLO WORLD')).toBe('Hello world'); // 1.1.0 result
+      expect(sentenceCase("don't STOP!  ok?")).toBe("Don't stop!  ok?");
+      expect(sentenceCase('  --  ')).toBe('  --  ');
+      expect(sentenceCase('_private')).toBe('_private');
     });
 
     it('uses the locale for the first letter', () => {

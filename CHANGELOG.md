@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `sentenceCase` / `str.case.sentence` / `S().sentenceCase()` did not split camelCase or separators (`'helloWorld'` became `'Helloworld'`, `'hello_world'` stayed `'Hello_world'`). Words are now split like `titleCase`, `snakeCase` and `kebabCase`: `'helloWorld'` → `'Hello world'`. As with the other case conversions, punctuation between words is dropped.
+- `sentenceCase` / `str.case.sentence` / `S().sentenceCase()` did not split camelCase or separators (`'helloWorld'` became `'Helloworld'`, `'hello_world'` stayed `'Hello_world'`). camelCase/PascalCase boundaries and `_`/`-` between words now become spaces, as word breaks in `titleCase`, `snakeCase` and `kebabCase`: `'helloWorld'` → `'Hello world'`, `'hello_world'` → `'Hello world'`. All other characters, punctuation and spacing are kept as before (`'Hello, world.'` stays `'Hello, world.'`).
 - The chain methods `lastIndexOf`, `countOccurrences` and `positions` (and the `String.prototype` extensions `countOccurrences` / `positions`) ignored the options parameter that the namespace versions take, so `S('Banana').countOccurrences('A', { caseSensitive: false })` returned `0` and was a TypeScript error. They now accept and forward the options.
 
 ## [1.1.0] - 2026-11-30
