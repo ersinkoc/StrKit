@@ -2,7 +2,7 @@ const stats = [
   { value: '115+', label: 'Methods' },
   { value: '10', label: 'Categories' },
   { value: '0', label: 'Dependencies' },
-  { value: '15', label: 'Locales' },
+  { value: '14', label: 'Locales' },
 ]
 
 export default function StatsSection() {

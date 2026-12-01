@@ -21,7 +21,7 @@ export default function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
             </span>
-            <span className="text-sm font-medium text-primary-300">v1.0 Released - Zero Dependencies</span>
+            <span className="text-sm font-medium text-primary-300">v1.1.0 - Zero Dependencies</span>
           </div>
 
           {/* Main heading */}
@@ -32,8 +32,8 @@ export default function Hero() {
 
           {/* Subtitle */}
           <p className="text-xl lg:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 opacity-0 animate-slide-up delay-200 leading-relaxed">
-            The Swiss Army knife for string operations. <span className="text-white font-semibold">115+ methods</span>,
-            4 API styles, TypeScript-first, with full i18n support.
+            String utilities for JavaScript and TypeScript. <span className="text-white font-semibold">115+ functions</span>,
+            4 API styles, bundled type definitions and 14 built-in locales.
           </p>
 
           {/* Install command */}

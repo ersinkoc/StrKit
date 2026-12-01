@@ -20,7 +20,7 @@ export default function CTASection() {
             Read the Documentation
           </Link>
           <a
-            href="https://github.com/ersinkoc/strkit"
+            href="https://github.com/ersinkoc/StrKit"
             target="_blank"
             rel="noopener noreferrer"
             className="group w-full sm:w-auto px-10 py-5 bg-white/5 hover:bg-white/10 text-white font-semibold rounded-xl border border-white/10 hover:border-white/20 transition-all duration-300 flex items-center justify-center gap-3 text-lg"

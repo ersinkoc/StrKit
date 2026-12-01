@@ -31,7 +31,7 @@ export default function Footer() {
               Playground
             </Link>
             <a
-              href="https://github.com/ersinkoc/strkit"
+              href="https://github.com/ersinkoc/StrKit"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition"

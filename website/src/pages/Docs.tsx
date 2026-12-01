@@ -36,8 +36,8 @@ export default function Docs() {
               <span className="gradient-text">StrKit</span> Documentation
             </h1>
             <p className="text-xl text-gray-400 leading-relaxed">
-              The ultimate zero-dependency string manipulation toolkit for JavaScript/TypeScript.
-              115+ methods across 10 categories with 4 flexible API styles.
+              A zero-dependency string manipulation toolkit for JavaScript and TypeScript:
+              115+ functions across 10 categories, usable through 4 API styles.
             </p>
           </header>
 
@@ -88,7 +88,7 @@ export default function Docs() {
                   <span className="token-function">S</span>(<span className="token-string">'hello world'</span>){'\n'}
                   {'  '}.<span className="token-function">camelCase</span>(){'\n'}
                   {'  '}.<span className="token-function">truncate</span>(<span className="token-number">8</span>){'\n'}
-                  {'  '}.value;  <span className="token-comment">// 'helloW...'</span>
+                  {'  '}.value;  <span className="token-comment">// 'hello...'</span>
                 </code>
               </pre>
             </div>
@@ -106,7 +106,7 @@ export default function Docs() {
                   <h3 className="font-semibold">Zero Dependencies</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
-                  Lightweight and self-contained. No external dependencies to worry about.
+                  No runtime dependencies. Ships ESM and CommonJS builds.
                 </p>
               </div>
 
@@ -118,7 +118,7 @@ export default function Docs() {
                   <h3 className="font-semibold">TypeScript First</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
-                  Built with TypeScript. Full type definitions included.
+                  Written in TypeScript (strict mode). Type definitions are included for both ESM and CommonJS.
                 </p>
               </div>
 
@@ -130,7 +130,7 @@ export default function Docs() {
                   <h3 className="font-semibold">i18n Support</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
-                  15+ locales with proper Unicode handling and locale-aware operations.
+                  14 built-in locales for case conversion, slugify, transliteration and ordinals. Length-based operations count grapheme clusters.
                 </p>
               </div>
 
@@ -142,7 +142,7 @@ export default function Docs() {
                   <h3 className="font-semibold">Plugin System</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
-                  Extensible micro-kernel architecture for custom methods.
+                  Register plugins with registerPlugin(); their methods are available as str.&lt;pluginName&gt;.&lt;method&gt;().
                 </p>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function Docs() {
               >
                 <div>
                   <h3 className="font-semibold mb-1 group-hover:text-primary-400 transition">API Reference</h3>
-                  <p className="text-gray-400 text-sm">Explore all 115+ methods across 10 categories</p>
+                  <p className="text-gray-400 text-sm">Every method across 10 categories, with signatures</p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-primary-400 group-hover:translate-x-1 transition-all" />
               </Link>

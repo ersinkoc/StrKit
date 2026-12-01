@@ -35,7 +35,7 @@ export default function Navbar() {
               <span className="text-xl font-bold tracking-tight">StrKit</span>
             </Link>
             <span className="hidden sm:inline-flex items-center px-2.5 py-1 text-xs font-semibold bg-gradient-to-r from-primary-500/20 to-accent-500/20 text-primary-300 rounded-full border border-primary-500/20">
-              v1.0
+              v1.1.0
             </span>
           </div>
 
@@ -56,7 +56,7 @@ export default function Navbar() {
             ))}
             <div className="w-px h-6 bg-gray-700 mx-3" />
             <a
-              href="https://github.com/ersinkoc/strkit"
+              href="https://github.com/ersinkoc/StrKit"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200"

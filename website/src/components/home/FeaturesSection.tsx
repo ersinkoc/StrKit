@@ -35,7 +35,7 @@ const features = [
     to: '/docs/api/similarity',
     icon: BarChart3,
     title: 'Similarity',
-    description: 'Levenshtein, Dice, Jaro-Winkler, Hamming, and fuzzy matching.',
+    description: 'Levenshtein, Dice, Jaro-Winkler, Hamming, cosine and best-match lookup.',
     color: 'cyan',
   },
   {
@@ -70,7 +70,7 @@ export default function FeaturesSection() {
         <div className="text-center mb-16">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">Everything you need</h2>
           <p className="text-gray-400 text-xl max-w-2xl mx-auto">
-            Comprehensive string toolkit with all the methods you'll ever need.
+            Case conversion, validation, sanitization, formatting, similarity, diffing and more, in 10 categories.
           </p>
         </div>
 
