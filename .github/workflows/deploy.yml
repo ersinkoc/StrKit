@@ -3,6 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/deploy.yml'
+      # The playground serves the library build (dist/*.mjs) copied into the site,
+      # so library sources also trigger a redeploy.
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsup.config.ts'
   workflow_dispatch:
 
 permissions:
