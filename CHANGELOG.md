@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `@oxog/strkit/extend` exports `extendedMethods`, a frozen list of the method names it added to `String.prototype`. Importing the entry for its side effect works as before.
 - `typesVersions` for TypeScript projects with `moduleResolution: "node"` (node10), which ignores `exports`: `@oxog/strkit/extend` now resolves to its type declarations there.
 
 ### Changed
