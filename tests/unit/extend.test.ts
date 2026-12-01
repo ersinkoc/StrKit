@@ -1,7 +1,17 @@
 /// <reference types="vitest/globals" />
-import '../../src/extend.js';
+import { extendedMethods } from '../../src/extend.js';
 
 describe('String Prototype Extensions', () => {
+  it('lists the added methods, which are non-enumerable', () => {
+    expect(extendedMethods).toContain('camelCase');
+    expect(extendedMethods).toContain('isSingular');
+    expect(extendedMethods).not.toContain('toUpperCase');
+    expect(Object.isFrozen(extendedMethods)).toBe(true);
+    for (const name of extendedMethods) {
+      expect(Object.getOwnPropertyDescriptor(String.prototype, name)?.enumerable).toBe(false);
+    }
+  });
+
   describe('Case methods', () => {
     it('should convert to camelCase', () => {
       expect('hello world'.camelCase()).toBe('helloWorld');

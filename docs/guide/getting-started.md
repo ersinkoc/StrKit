@@ -108,10 +108,10 @@ const chain: StrKitChain = S('hello').camelCase();
 
 ## Browser Support
 
-StrKit supports all modern browsers and Node.js 16+:
+StrKit supports all modern browsers and Node.js 18+:
 
 - Chrome 80+
 - Firefox 78+
 - Safari 14+
 - Edge 80+
-- Node.js 16+
+- Node.js 18+

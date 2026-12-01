@@ -104,13 +104,13 @@ describe('StrKitKernel', () => {
   describe('plugin validation', () => {
     it('should throw for plugin without name', () => {
       expect(() => {
-        registerPlugin({ name: '', version: '1.0.0', methods: {} } as StrKitPlugin);
+        registerPlugin({ name: '', version: '1.0.0', methods: {} });
       }).toThrow();
     });
 
     it('should throw for plugin without version', () => {
       expect(() => {
-        registerPlugin({ name: 'no-version-1', version: '', methods: {} } as StrKitPlugin);
+        registerPlugin({ name: 'no-version-1', version: '', methods: {} });
       }).toThrow();
     });
 

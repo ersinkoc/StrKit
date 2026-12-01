@@ -587,10 +587,16 @@ String.prototype.isSingular = function (): boolean {
 // Assignment creates enumerable properties, which would leak into `for...in`
 // loops over strings; redefine the added methods as non-enumerable like the
 // built-in ones.
+const added: string[] = [];
 for (const name of Object.keys(String.prototype)) {
   if (!preexistingKeys.has(name)) {
     Object.defineProperty(String.prototype, name, { enumerable: false });
+    added.push(name);
   }
 }
 
-export {};
+/**
+ * Names of the methods this module added to `String.prototype` (those that
+ * were not already enumerable own properties of it when it loaded).
+ */
+export const extendedMethods: readonly string[] = Object.freeze(added);

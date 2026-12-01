@@ -263,6 +263,7 @@ export function isLowerCase(char: string): boolean {
 export function ensureString(value: unknown): string {
   if (typeof value === 'string') return value;
   if (value === null || value === undefined) return '';
+  // eslint-disable-next-line @typescript-eslint/no-base-to-string -- any value is coerced, as String() does
   return String(value);
 }
 

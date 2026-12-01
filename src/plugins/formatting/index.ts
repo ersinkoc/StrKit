@@ -29,6 +29,7 @@ export function template(
 
   return input.replace(regex, (_, path: string) => {
     const value = getNestedProperty(data, path);
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string -- template values are coerced, as String() does
     return value !== undefined ? String(value) : '';
   });
 }
@@ -61,10 +62,11 @@ export function sprintf(format: string, ...args: unknown[]): string {
       const showSign = flags.includes('+');
       const spaceSign = flags.includes(' ');
 
-      let result = '';
+      let result: string;
 
       switch (type) {
         case 's': {
+          // eslint-disable-next-line @typescript-eslint/no-base-to-string -- %s coerces any argument, as String() does
           result = String(arg ?? '');
           if (precision !== undefined) {
             result = result.slice(0, precision);
@@ -124,6 +126,7 @@ export function sprintf(format: string, ...args: unknown[]): string {
         }
 
         default:
+          // eslint-disable-next-line @typescript-eslint/no-base-to-string -- unreachable (the regex admits only the cases above)
           result = String(arg ?? '');
       }
 

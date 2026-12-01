@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `@oxog/strkit/extend` exports `extendedMethods`, a frozen list of the method names it added to `String.prototype`. Importing the entry for its side effect works as before.
+- `typesVersions` for TypeScript projects with `moduleResolution: "node"` (node10), which ignores `exports`: `@oxog/strkit/extend` now resolves to its type declarations there.
+
+### Changed
+
+- `engines.node` is `>=18` (was `>=16.0.0`); Node 18 is the oldest version tested in CI.
+- Tooling: adopted oxog-standard (ESLint 10 with typescript-eslint type-checked rules, TypeScript 5.9, publint and Are The Types Wrong in `test:package`, managed CI and release workflows). Lint fixes in the sources do not change behaviour (`sprintf` no longer initialises a variable that every branch assigns).
+
 ## [1.1.1] - 2026-12-01
 
 ### Fixed
