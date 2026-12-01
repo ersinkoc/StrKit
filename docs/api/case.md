@@ -82,7 +82,7 @@ str.case.title('the quick brown fox');  // 'The Quick Brown Fox'
 ## sentenceCase
 
 Convert to Sentence case: lower-cases the text and capitalizes the first letter. camelCase/PascalCase
-boundaries and `_`/`-` between words become spaces; other punctuation and spacing are kept.
+boundaries and `_` between words become spaces; hyphens, other punctuation and spacing are kept.
 
 ```typescript
 sentenceCase(input: string, options?: StrKitOptions): string
@@ -94,6 +94,7 @@ str.case.sentence('hello world');  // 'Hello world'
 str.case.sentence('HELLO WORLD');  // 'Hello world'
 str.case.sentence('helloWorld');   // 'Hello world'
 str.case.sentence('Hello, world.'); // 'Hello, world.'
+str.case.sentence('a well-known fact'); // 'A well-known fact'
 ```
 
 ## constantCase

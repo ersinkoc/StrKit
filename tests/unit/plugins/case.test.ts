@@ -121,7 +121,8 @@ describe('Case Plugin', () => {
       expect(sentenceCase('helloWorld')).toBe('Hello world');
       expect(sentenceCase('HelloWorld')).toBe('Hello world');
       expect(sentenceCase('hello_world')).toBe('Hello world');
-      expect(sentenceCase('hello_world-fooBar')).toBe('Hello world foo bar');
+      expect(sentenceCase('hello_world-fooBar')).toBe('Hello world-foo bar');
+      expect(sentenceCase('a well-known fact')).toBe('A well-known fact');
       expect(sentenceCase('XMLHttpRequest')).toBe('Xml http request');
     });
 

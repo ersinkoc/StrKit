@@ -131,8 +131,8 @@ export function sentenceCase(input: string, options?: StrKitOptions): string {
     // camelCase and PascalCase boundaries (same rules as splitWords)
     .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
     .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
-    // `_` and `-` between words are word breaks
-    .replace(/(?<=[\p{L}\p{M}\p{N}])[_-]+(?=[\p{L}\p{M}\p{N}])/gu, ' ');
+    // `_` between words is a word break; hyphens are kept (prose like "well-known")
+    .replace(/(?<=[\p{L}\p{M}\p{N}])_+(?=[\p{L}\p{M}\p{N}])/gu, ' ');
 
   const locale = resolveLocale(options);
   const lower = locale ? spaced.toLocaleLowerCase(locale) : spaced.toLowerCase();
