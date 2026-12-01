@@ -33,7 +33,7 @@ export default function InteractiveDemo() {
               {'  '}.<span className="token-function">trim</span>(){'\n'}
               {'  '}.<span className="token-function">camelCase</span>(){'\n'}
               {'  '}.<span className="token-function">truncate</span>(<span className="token-number">8</span>){'\n'}
-              {'  '}.value;  <span className="token-comment">// 'helloW...'</span>{'\n'}
+              {'  '}.value;  <span className="token-comment">// 'hello...'</span>{'\n'}
               {'\n'}
               <span className="token-comment">// i18n support - Turkish locale</span>{'\n'}
               str.case.<span className="token-function">upper</span>(<span className="token-string">'istanbul'</span>, {'{'} locale: <span className="token-string">'tr'</span> {'}'}); <span className="token-comment">// 'İSTANBUL'</span>

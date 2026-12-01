@@ -1,3 +1,5 @@
+import { highlightLine } from '../ui/highlight'
+
 const apiStyles = [
   {
     name: 'Namespace API',
@@ -7,9 +9,9 @@ const apiStyles = [
     badge: 'str.category.method()',
     code: `import { str } from '@oxog/strkit';
 
-str.case.camel('hello world');
-str.validate.email('a@b.com');
-str.manipulation.truncate(text, 100);`,
+str.case.camel('hello world');          // 'helloWorld'
+str.validate.email('a@b.com');          // true
+str.manipulation.truncate('hello world', 8); // 'hello...'`,
   },
   {
     name: 'Chainable API',
@@ -21,7 +23,7 @@ str.manipulation.truncate(text, 100);`,
 
 S('  hello world  ')
   .trim().camelCase()
-  .truncate(10).value;`,
+  .truncate(8).value; // 'hello...'`,
   },
   {
     name: 'Direct Import',
@@ -31,21 +33,19 @@ S('  hello world  ')
     badge: 'import { method }',
     code: `import { camelCase, isEmail } from '@oxog/strkit';
 
-camelCase('hello world');
-isEmail('user@example.com');`,
+camelCase('hello world');      // 'helloWorld'
+isEmail('user@example.com');   // true`,
   },
   {
-    name: 'Plugin System',
+    name: 'Prototype Extension',
     color: 'bg-purple-500',
     textColor: 'text-purple-400',
     hoverColor: 'hover:border-purple-500/50',
-    badge: 'Extensible',
-    code: `import { registerPlugin } from '@oxog/strkit';
+    badge: 'opt-in',
+    code: `import '@oxog/strkit/extend';
 
-registerPlugin({
-  name: 'custom',
-  methods: { ... }
-});`,
+'hello world'.camelCase();  // 'helloWorld'
+'test@test.com'.isEmail();  // true`,
   },
 ]
 
@@ -57,7 +57,7 @@ export default function APIStylesSection() {
         <div className="text-center mb-16">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">4 API Styles</h2>
           <p className="text-gray-400 text-xl max-w-2xl mx-auto">
-            Choose the style that fits your codebase. All styles work with the same methods.
+            Choose the style that fits your codebase. The namespace and direct imports cover every function; the chain and the opt-in prototype extension cover most of them.
           </p>
         </div>
 
@@ -92,74 +92,4 @@ export default function APIStylesSection() {
       </div>
     </section>
   )
-}
-
-function highlightLine(line: string): React.ReactNode {
-  // Simple syntax highlighting
-  const parts: React.ReactNode[] = []
-  let remaining = line
-  let key = 0
-
-  // Keywords
-  const keywords = ['import', 'from', 'const', 'let', 'var', 'function', 'return']
-
-  // Process the line character by character for simple highlighting
-  let currentIndex = 0
-
-  while (currentIndex < remaining.length) {
-    let matched = false
-
-    // Check for keywords
-    for (const keyword of keywords) {
-      if (remaining.slice(currentIndex).startsWith(keyword) &&
-          (currentIndex === 0 || /\s/.test(remaining[currentIndex - 1])) &&
-          (currentIndex + keyword.length === remaining.length || /[\s{(]/.test(remaining[currentIndex + keyword.length]))) {
-        parts.push(<span key={key++} className="token-keyword">{keyword}</span>)
-        currentIndex += keyword.length
-        matched = true
-        break
-      }
-    }
-
-    if (matched) continue
-
-    // Check for strings
-    if (remaining[currentIndex] === "'" || remaining[currentIndex] === '"') {
-      const quote = remaining[currentIndex]
-      let end = currentIndex + 1
-      while (end < remaining.length && remaining[end] !== quote) end++
-      end++ // include closing quote
-      parts.push(<span key={key++} className="token-string">{remaining.slice(currentIndex, end)}</span>)
-      currentIndex = end
-      continue
-    }
-
-    // Check for comments
-    if (remaining.slice(currentIndex, currentIndex + 2) === '//') {
-      parts.push(<span key={key++} className="token-comment">{remaining.slice(currentIndex)}</span>)
-      break
-    }
-
-    // Check for function calls (word followed by parenthesis)
-    const funcMatch = remaining.slice(currentIndex).match(/^(\w+)\(/)
-    if (funcMatch && !keywords.includes(funcMatch[1])) {
-      parts.push(<span key={key++} className="token-function">{funcMatch[1]}</span>)
-      currentIndex += funcMatch[1].length
-      continue
-    }
-
-    // Check for numbers
-    const numMatch = remaining.slice(currentIndex).match(/^\d+/)
-    if (numMatch) {
-      parts.push(<span key={key++} className="token-number">{numMatch[0]}</span>)
-      currentIndex += numMatch[0].length
-      continue
-    }
-
-    // Default: just add the character
-    parts.push(remaining[currentIndex])
-    currentIndex++
-  }
-
-  return parts
 }

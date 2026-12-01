@@ -38,7 +38,7 @@ const categories = [
     to: '/docs/api/case',
     icon: MessageSquare,
     title: 'Case Conversion',
-    description: '14 methods for transforming string case with locale support.',
+    description: '15 methods for converting between naming conventions, with locale support.',
     methods: ['camel', 'kebab', 'snake', 'pascal', 'title', 'upper', 'lower'],
     color: 'blue',
   },
@@ -46,7 +46,7 @@ const categories = [
     to: '/docs/api/manipulation',
     icon: Puzzle,
     title: 'Manipulation',
-    description: '25+ methods for string manipulation and transformation.',
+    description: '28 methods for trimming, padding, truncating, slicing and splitting.',
     methods: ['trim', 'pad', 'truncate', 'wrap', 'reverse', 'repeat'],
     color: 'green',
   },
@@ -54,7 +54,7 @@ const categories = [
     to: '/docs/api/validation',
     icon: CheckCircle,
     title: 'Validation',
-    description: '20+ validators for common string patterns.',
+    description: '23 checks for common string formats and comparisons.',
     methods: ['email', 'url', 'uuid', 'ip', 'creditCard', 'phone'],
     color: 'purple',
   },
@@ -62,15 +62,15 @@ const categories = [
     to: '/docs/api/sanitization',
     icon: Shield,
     title: 'Sanitization',
-    description: 'Clean and sanitize strings for safe usage.',
-    methods: ['html', 'escape', 'unescape', 'slug', 'filename'],
+    description: '13 methods for escaping, slugifying, stripping tags and transliterating.',
+    methods: ['escapeHtml', 'stripHtml', 'slugify', 'filename', 'latinise'],
     color: 'orange',
   },
   {
     to: '/docs/api/formatting',
     icon: Layout,
     title: 'Formatting',
-    description: 'Format strings with templates, masks, and more.',
+    description: '7 methods: templates, sprintf, masks, ordinals, numbers and currency.',
     methods: ['template', 'sprintf', 'mask', 'number', 'currency'],
     color: 'pink',
   },
@@ -78,40 +78,40 @@ const categories = [
     to: '/docs/api/similarity',
     icon: BarChart3,
     title: 'Similarity',
-    description: 'Compare strings and measure similarity.',
-    methods: ['levenshtein', 'dice', 'jaroWinkler', 'hamming', 'cosine'],
+    description: '11 methods for edit distance, similarity scores and best-match lookup.',
+    methods: ['levenshtein', 'dice', 'jaroWinkler', 'bestMatch', 'findSimilar'],
     color: 'cyan',
   },
   {
     to: '/docs/api/analysis',
     icon: FileText,
     title: 'Analysis',
-    description: 'Analyze string content and extract information.',
-    methods: ['wordCount', 'charCount', 'stats', 'readingTime'],
+    description: '10 methods for counting, measuring and reading-time estimates.',
+    methods: ['wordCount', 'charCount', 'entropy', 'readingTime', 'frequency'],
     color: 'yellow',
   },
   {
     to: '/docs/api/pluralization',
     icon: Languages,
     title: 'Pluralization',
-    description: 'Handle singular/plural forms with i18n support.',
-    methods: ['pluralize', 'singularize', 'isPlural', 'isSingular'],
+    description: '7 methods for English plural and singular forms.',
+    methods: ['plural', 'singular', 'isPlural', 'isSingular', 'addIrregular'],
     color: 'red',
   },
   {
     to: '/docs/api/diff',
     icon: GitCompare,
     title: 'Diff & Patch',
-    description: 'Compare strings and generate patches.',
-    methods: ['chars', 'words', 'lines', 'unified', 'apply'],
+    description: '7 methods: character, word and line diffs and unified patches.',
+    methods: ['diffChars', 'diffWords', 'diffLines', 'createPatch', 'applyPatch'],
     color: 'indigo',
   },
   {
     to: '/docs/api/search',
     icon: Search,
     title: 'Search',
-    description: 'Search and match patterns in strings.',
-    methods: ['fuzzy', 'indexOf', 'includes', 'match', 'highlight'],
+    description: '11 methods for finding substrings and regex matches.',
+    methods: ['contains', 'indexOf', 'positions', 'match', 'extract'],
     color: 'emerald',
   },
 ]
@@ -140,8 +140,8 @@ export default function APIIndex() {
           <header className="mb-12">
             <h1 className="text-4xl lg:text-5xl font-bold mb-6">API Reference</h1>
             <p className="text-xl text-gray-400 leading-relaxed">
-              Explore all 115+ methods across 10 categories. Each method is available through
-              multiple API styles.
+              132 methods across 10 categories. Each is available on the str namespace, and almost all
+              are also direct exports; many are also chain (S()) methods.
             </p>
           </header>
 

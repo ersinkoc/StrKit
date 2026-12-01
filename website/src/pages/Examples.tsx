@@ -1,4 +1,5 @@
 import Sidebar from '../components/layout/Sidebar'
+import { highlightLine } from '../components/ui/highlight'
 import Footer from '../components/layout/Footer'
 
 const sidebarSections = [
@@ -21,13 +22,13 @@ const examples = [
 // Validate email
 str.validate.email('user@example.com'); // true
 
-// Validate URL
+// Validate URL (http/https only)
 str.validate.url('https://strkit.oxog.dev'); // true
 
 // Validate UUID
 str.validate.uuid('550e8400-e29b-41d4-a716-446655440000'); // true
 
-// Validate credit card
+// Validate credit card (Luhn check)
 str.validate.creditCard('4111111111111111'); // true`,
   },
   {
@@ -38,11 +39,11 @@ str.validate.creditCard('4111111111111111'); // true`,
 // Clean and format user input
 const result = S('  Hello World  ')
   .trim()
-  .toLowerCase()
+  .lower()
   .replace(/world/g, 'StrKit')
   .capitalize()
   .value;
-// 'Hello strkit'
+// 'Hello StrKit'
 
 // Truncate long text
 S('This is a very long text...').truncate(20).value;
@@ -64,7 +65,7 @@ str.case.title(input);    // 'Hello World Example'`,
   },
   {
     title: 'String Similarity',
-    description: 'Compare strings and find similarities',
+    description: 'Compare strings and find the closest matches',
     code: `import { str } from '@oxog/strkit';
 
 // Levenshtein distance
@@ -74,72 +75,78 @@ str.similarity.levenshtein('kitten', 'sitting'); // 3
 str.similarity.dice('night', 'nacht'); // 0.25
 
 // Jaro-Winkler similarity
-str.similarity.jaroWinkler('MARTHA', 'MARHTA'); // 0.961
+str.similarity.jaroWinkler('MARTHA', 'MARHTA'); // ≈ 0.961
 
-// Fuzzy search
-str.search.fuzzy('hello', ['helo', 'world', 'help']);
-// ['helo', 'help']`,
+// Closest candidates above a threshold
+str.similarity
+  .findSimilar('helo', ['hello', 'world', 'help'], { threshold: 0.5 })
+  .map((m) => m.match);
+// ['hello', 'help']`,
   },
   {
     title: 'Text Formatting',
-    description: 'Format strings with templates and masks',
+    description: 'Templates, masks, and number formatting',
     code: `import { str } from '@oxog/strkit';
 
 // Template formatting
-str.format.template('Hello, {name}!', { name: 'World' });
+str.format.template('Hello, {{name}}!', { name: 'World' });
 // 'Hello, World!'
 
-// Mask sensitive data
-str.format.mask('4111111111111111', { show: 4 });
-// '************1111'
+// Input masks
+str.format.mask('5551234567', '(###) ###-####');
+// '(555) 123-4567'
 
-// Number formatting
-str.format.number(1234567.89, { locale: 'en-US' });
-// '1,234,567.89'`,
+// Number and currency formatting
+str.format.number(1234567.89);
+// '1,234,567.89'
+str.format.currency(1234.56, { locale: 'en-US', currency: 'EUR' });
+// '€1,234.56'`,
   },
   {
     title: 'Diff & Patch',
-    description: 'Compare and patch text differences',
+    description: 'Compare text and create patches',
     code: `import { str } from '@oxog/strkit';
 
 const oldText = 'Hello World';
 const newText = 'Hello StrKit';
 
-// Get character diff
-const diff = str.diff.chars(oldText, newText);
-// Shows removed 'World' and added 'StrKit'
+// Word diff
+str.diff.diffWords(oldText, newText);
+// [
+//   { type: 'equal', value: 'Hello ' },
+//   { type: 'remove', value: 'World' },
+//   { type: 'add', value: 'StrKit' }
+// ]
 
-// Get word diff
-const wordDiff = str.diff.words(oldText, newText);
-
-// Create unified patch
-const patch = str.diff.unified(oldText, newText);`,
+// Create a unified patch and apply it
+const patch = str.diff.createPatch('greeting.txt', oldText, newText);
+str.diff.applyPatch(oldText, patch); // 'Hello StrKit'`,
   },
   {
     title: 'Sanitization',
-    description: 'Clean and sanitize user input',
+    description: 'Clean and escape user input',
     code: `import { str } from '@oxog/strkit';
 
-// Remove HTML tags
-str.sanitize.html('<script>alert("xss")</script>Hello');
+// Remove HTML tags (and script/style content)
+str.sanitize.stripHtml('<script>alert("xss")</script>Hello');
 // 'Hello'
 
 // Escape HTML entities
-str.sanitize.escape('<div>Hello</div>');
-// '&lt;div&gt;Hello&lt;/div&gt;'
+str.sanitize.escapeHtml('<div>Hello</div>');
+// '&lt;div&gt;Hello&lt;&#x2F;div&gt;'
 
-// Remove extra whitespace
-str.sanitize.whitespace('Hello   World');
+// Collapse whitespace
+str.sanitize.clean('Hello   World');
 // 'Hello World'
 
 // Create URL slug
-str.sanitize.slug('Hello World! @#$');
+str.sanitize.slugify('Hello World! @#$');
 // 'hello-world'`,
   },
   {
     title: 'i18n Support',
-    description: 'Locale-aware string operations',
-    code: `import { str } from '@oxog/strkit';
+    description: 'Locale-aware case conversion',
+    code: `import { str, setLocale } from '@oxog/strkit';
 
 // Turkish locale (special i/I handling)
 str.case.upper('istanbul', { locale: 'tr' });
@@ -150,7 +157,12 @@ str.case.lower('ISTANBUL', { locale: 'tr' });
 
 // German locale
 str.case.upper('straße', { locale: 'de' });
-// 'STRASSE'`,
+// 'STRASSE'
+
+// Set the global locale
+setLocale('tr');
+str.case.upper('istanbul');
+// 'İSTANBUL'`,
   },
 ]
 
@@ -199,63 +211,4 @@ export default function Examples() {
       </main>
     </div>
   )
-}
-
-function highlightLine(line: string): React.ReactNode {
-  const parts: React.ReactNode[] = []
-  let remaining = line
-  let key = 0
-  const keywords = ['import', 'from', 'const', 'let', 'var', 'function', 'return']
-  let currentIndex = 0
-
-  while (currentIndex < remaining.length) {
-    let matched = false
-
-    for (const keyword of keywords) {
-      if (remaining.slice(currentIndex).startsWith(keyword) &&
-          (currentIndex === 0 || /\s/.test(remaining[currentIndex - 1])) &&
-          (currentIndex + keyword.length === remaining.length || /[\s{(;]/.test(remaining[currentIndex + keyword.length]))) {
-        parts.push(<span key={key++} className="token-keyword">{keyword}</span>)
-        currentIndex += keyword.length
-        matched = true
-        break
-      }
-    }
-
-    if (matched) continue
-
-    if (remaining[currentIndex] === "'" || remaining[currentIndex] === '"') {
-      const quote = remaining[currentIndex]
-      let end = currentIndex + 1
-      while (end < remaining.length && remaining[end] !== quote) end++
-      end++
-      parts.push(<span key={key++} className="token-string">{remaining.slice(currentIndex, end)}</span>)
-      currentIndex = end
-      continue
-    }
-
-    if (remaining.slice(currentIndex, currentIndex + 2) === '//') {
-      parts.push(<span key={key++} className="token-comment">{remaining.slice(currentIndex)}</span>)
-      break
-    }
-
-    const funcMatch = remaining.slice(currentIndex).match(/^(\w+)\(/)
-    if (funcMatch && !keywords.includes(funcMatch[1])) {
-      parts.push(<span key={key++} className="token-function">{funcMatch[1]}</span>)
-      currentIndex += funcMatch[1].length
-      continue
-    }
-
-    const numMatch = remaining.slice(currentIndex).match(/^\d+/)
-    if (numMatch) {
-      parts.push(<span key={key++} className="token-number">{numMatch[0]}</span>)
-      currentIndex += numMatch[0].length
-      continue
-    }
-
-    parts.push(remaining[currentIndex])
-    currentIndex++
-  }
-
-  return parts
 }
