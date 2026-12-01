@@ -130,9 +130,9 @@ export interface StrKitChain {
   startsWith(search: string): boolean;
   endsWith(search: string): boolean;
   indexOf(search: string, options?: SearchOptions): number;
-  lastIndexOf(search: string): number;
-  countOccurrences(search: string): number;
-  positions(search: string): number[];
+  lastIndexOf(search: string, options?: SearchOptions): number;
+  countOccurrences(search: string, options?: StrKitOptions): number;
+  positions(search: string, options?: StrKitOptions): number[];
   match(pattern: RegExp): string | null;
   matchAll(pattern: RegExp): string[];
 
@@ -566,16 +566,16 @@ class StrKitChainImpl implements StrKitChain {
     return searchPlugin.indexOf(this._value, search, options);
   }
 
-  lastIndexOf(search: string): number {
-    return searchPlugin.lastIndexOf(this._value, search);
+  lastIndexOf(search: string, options?: SearchOptions): number {
+    return searchPlugin.lastIndexOf(this._value, search, options);
   }
 
-  countOccurrences(search: string): number {
-    return searchPlugin.countOccurrences(this._value, search);
+  countOccurrences(search: string, options?: StrKitOptions): number {
+    return searchPlugin.countOccurrences(this._value, search, options);
   }
 
-  positions(search: string): number[] {
-    return searchPlugin.positions(this._value, search);
+  positions(search: string, options?: StrKitOptions): number[] {
+    return searchPlugin.positions(this._value, search, options);
   }
 
   match(pattern: RegExp): string | null {

@@ -133,7 +133,7 @@ str.case.constant('api-key');       // 'API_KEY'`,
     { name: 'snake', direct: 'snakeCase', signature: S_OPT, description: 'snake_case', example: "str.case.snake('helloWorld')", result: "'hello_world'" },
     { name: 'pascal', direct: 'pascalCase', signature: S_OPT, description: 'PascalCase', example: "str.case.pascal('hello world')", result: "'HelloWorld'" },
     { name: 'title', direct: 'titleCase', signature: S_OPT, description: 'Title Case', example: "str.case.title('hello world')", result: "'Hello World'" },
-    { name: 'sentence', direct: 'sentenceCase', signature: S_OPT, description: 'Lowercase, first letter capitalized', example: "str.case.sentence('HELLO WORLD')", result: "'Hello world'" },
+    { name: 'sentence', direct: 'sentenceCase', signature: S_OPT, description: 'Words split like title (incl. camelCase), lowercase, first letter capitalized', example: "str.case.sentence('helloWorld')", result: "'Hello world'" },
     { name: 'constant', direct: 'constantCase', signature: S_OPT, description: 'CONSTANT_CASE', example: "str.case.constant('helloWorld')", result: "'HELLO_WORLD'" },
     { name: 'dot', direct: 'dotCase', signature: S_OPT, description: 'dot.case', example: "str.case.dot('hello world')", result: "'hello.world'" },
     { name: 'path', direct: 'pathCase', signature: S_OPT, description: 'path/case', example: "str.case.path('hello world')", result: "'hello/world'" },
@@ -618,7 +618,8 @@ export const searchCategory: ApiCategory = {
       code: `str.search.countOccurrences('abracadabra', 'a'); // 5
 str.search.positions('abracadabra', 'a');        // [0, 3, 5, 7, 10]
 
-str.search.countOccurrences('abracadabra', 'A', { caseSensitive: false }); // 5`,
+str.search.countOccurrences('abracadabra', 'A', { caseSensitive: false }); // 5
+S('abracadabra').positions('A', { caseSensitive: false });                // [0, 3, 5, 7, 10]`,
     },
     {
       id: 'match',

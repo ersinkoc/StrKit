@@ -117,6 +117,18 @@ describe('Case Plugin', () => {
       expect(sentenceCase('HELLO WORLD')).toBe('Hello world');
     });
 
+    it('splits camelCase and separators like the other case conversions', () => {
+      expect(sentenceCase('helloWorld')).toBe('Hello world');
+      expect(sentenceCase('HelloWorld')).toBe('Hello world');
+      expect(sentenceCase('hello_world-fooBar')).toBe('Hello world foo bar');
+      expect(sentenceCase('XMLHttpRequest')).toBe('Xml http request');
+      expect(sentenceCase('  --  ')).toBe('');
+    });
+
+    it('uses the locale for the first letter', () => {
+      expect(sentenceCase('istanbulCity', { locale: 'tr' })).toBe('İstanbul city');
+    });
+
     it('should handle empty string', () => {
       expect(sentenceCase('')).toBe('');
     });

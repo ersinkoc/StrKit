@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-01
+
+### Fixed
+
+- `sentenceCase` / `str.case.sentence` / `S().sentenceCase()` did not split camelCase or separators (`'helloWorld'` became `'Helloworld'`, `'hello_world'` stayed `'Hello_world'`). Words are now split like `titleCase`, `snakeCase` and `kebabCase`: `'helloWorld'` → `'Hello world'`. As with the other case conversions, punctuation between words is dropped.
+- The chain methods `lastIndexOf`, `countOccurrences` and `positions` (and the `String.prototype` extensions `countOccurrences` / `positions`) ignored the options parameter that the namespace versions take, so `S('Banana').countOccurrences('A', { caseSensitive: false })` returned `0` and was a TypeScript error. They now accept and forward the options.
+
 ## [1.1.0] - 2026-11-30
 
 ### Fixed

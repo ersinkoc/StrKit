@@ -81,16 +81,18 @@ str.case.title('the quick brown fox');  // 'The Quick Brown Fox'
 
 ## sentenceCase
 
-Convert to Sentence case.
+Convert to Sentence case. Words are split like the other conversions (spaces, `-`, `_`, other
+punctuation and camelCase boundaries), lower-cased and joined with spaces; the first letter is capitalized.
 
 ```typescript
-sentenceCase(input: string): string
+sentenceCase(input: string, options?: StrKitOptions): string
 ```
 
 **Example:**
 ```typescript
 str.case.sentence('hello world');  // 'Hello world'
 str.case.sentence('HELLO WORLD');  // 'Hello world'
+str.case.sentence('helloWorld');   // 'Hello world'
 ```
 
 ## constantCase

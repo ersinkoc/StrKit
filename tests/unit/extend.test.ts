@@ -364,6 +364,11 @@ describe('String Prototype Extensions', () => {
       expect('abracadabra'.positions('a')).toEqual([0, 3, 5, 7, 10]);
     });
 
+    it('passes search options to countOccurrences / positions', () => {
+      expect('Banana'.countOccurrences('A', { caseSensitive: false })).toBe(3);
+      expect('Banana'.positions('b', { caseSensitive: false })).toEqual([0]);
+    });
+
     it('should match pattern', () => {
       expect('hello 123'.matchStr(/\d+/)).toBe('123');
     });

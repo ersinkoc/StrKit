@@ -833,9 +833,9 @@ export interface StrKitChain {
   startsWith(search: string): boolean;
   endsWith(search: string): boolean;
   indexOf(search: string, options?: { fromIndex?: number }): number;
-  lastIndexOf(search: string): number;
-  countOccurrences(search: string): number;
-  positions(search: string): number[];
+  lastIndexOf(search: string, options?: SearchOptions): number;
+  countOccurrences(search: string, options?: StrKitOptions): number;
+  positions(search: string, options?: StrKitOptions): number[];
   match(pattern: RegExp): string | null;
   matchAll(pattern: RegExp): string[];
   

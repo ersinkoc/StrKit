@@ -192,6 +192,7 @@ describe('Chain API (S)', () => {
 
     it('should support sentenceCase', () => {
       expect(S('hello world').sentenceCase().value).toBe('Hello world');
+      expect(S('helloWorld').sentenceCase().value).toBe('Hello world');
     });
 
     it('should support constantCase', () => {
@@ -403,6 +404,13 @@ describe('Chain API (S)', () => {
 
     it('should support positions', () => {
       expect(S('hello').positions('l')).toEqual([2, 3]);
+    });
+
+    it('passes search options through like the namespace API', () => {
+      expect(S('Hello hello').lastIndexOf('HELLO', { caseSensitive: false })).toBe(6);
+      expect(S('Hello hello').lastIndexOf('HELLO')).toBe(-1);
+      expect(S('Banana').countOccurrences('A', { caseSensitive: false })).toBe(3);
+      expect(S('Banana').positions('b', { caseSensitive: false })).toEqual([0]);
     });
 
     it('should support match/matchAll', () => {

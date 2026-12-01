@@ -116,15 +116,22 @@ export function titleCase(input: string, options?: StrKitOptions): string {
 }
 
 /**
- * Convert string to Sentence case
+ * Convert string to Sentence case. Words are split like the other case
+ * conversions (spaces, separators and camelCase boundaries).
  * @example sentenceCase('hello world') // 'Hello world'
  * @example sentenceCase('HELLO WORLD') // 'Hello world'
+ * @example sentenceCase('helloWorld') // 'Hello world'
  */
 export function sentenceCase(input: string, options?: StrKitOptions): string {
   if (!input) return '';
 
+  const words = splitWords(input);
+  if (words.length === 0) return '';
+
   const locale = resolveLocale(options);
-  const lower = locale ? input.toLocaleLowerCase(locale) : input.toLowerCase();
+  const lower = words
+    .map((word) => (locale ? word.toLocaleLowerCase(locale) : word.toLowerCase()))
+    .join(' ');
 
   return capitalizeFirst(lower, locale);
 }

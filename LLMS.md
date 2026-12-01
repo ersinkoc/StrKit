@@ -2,7 +2,7 @@
 
 > The ultimate zero-dependency string manipulation toolkit for JavaScript/TypeScript. 115+ methods across 10 categories with 4 flexible API styles, i18n support, and micro-kernel plugin architecture.
 
-**Version:** 1.1.0
+**Version:** 1.1.1
 **License:** MIT
 **Repository:** https://github.com/ersinkoc/strkit
 **Documentation:** https://strkit.oxog.dev
@@ -119,7 +119,7 @@ StrKit uses a micro-kernel plugin architecture:
 | `snakeCase(str)` | Convert to snake_case | `'helloWorld'` → `'hello_world'` |
 | `pascalCase(str)` | Convert to PascalCase | `'hello world'` → `'HelloWorld'` |
 | `titleCase(str)` | Convert to Title Case | `'hello world'` → `'Hello World'` |
-| `sentenceCase(str)` | Convert to Sentence case | `'HELLO WORLD'` → `'Hello world'` |
+| `sentenceCase(str)` | Convert to Sentence case | `'helloWorld'` → `'Hello world'` |
 | `constantCase(str)` | Convert to CONSTANT_CASE | `'hello world'` → `'HELLO_WORLD'` |
 | `dotCase(str)` | Convert to dot.case | `'hello world'` → `'hello.world'` |
 | `pathCase(str)` | Convert to path/case | `'hello world'` → `'hello/world'` |
@@ -1495,7 +1495,7 @@ When generating code for @oxog/strkit:
 ## Document Metadata
 
 - **Generated:** 2024-12-28
-- **Package Version:** 1.1.0
+- **Package Version:** 1.1.1
 - **Documentation Version:** 1.0
 - **Format:** LLM-Optimized Markdown
 - **Estimated Tokens:** ~12,000

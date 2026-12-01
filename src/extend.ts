@@ -139,8 +139,8 @@ declare global {
     containsStr(search: string, options?: StrKitOptions): boolean;
     indexOf(search: string, options?: SearchOptions): number;
     lastIndexOf(search: string): number;
-    countOccurrences(search: string): number;
-    positions(search: string): number[];
+    countOccurrences(search: string, options?: StrKitOptions): number;
+    positions(search: string, options?: StrKitOptions): number[];
     matchStr(pattern: RegExp): string | null;
     matchAllStr(pattern: RegExp): string[];
 
@@ -505,12 +505,12 @@ String.prototype.containsStr = function (search: string, options?: StrKitOptions
   return searchPlugin.contains(this.toString(), search, options);
 };
 
-String.prototype.countOccurrences = function (search: string): number {
-  return searchPlugin.countOccurrences(this.toString(), search);
+String.prototype.countOccurrences = function (search: string, options?: StrKitOptions): number {
+  return searchPlugin.countOccurrences(this.toString(), search, options);
 };
 
-String.prototype.positions = function (search: string): number[] {
-  return searchPlugin.positions(this.toString(), search);
+String.prototype.positions = function (search: string, options?: StrKitOptions): number[] {
+  return searchPlugin.positions(this.toString(), search, options);
 };
 
 String.prototype.matchStr = function (pattern: RegExp): string | null {
