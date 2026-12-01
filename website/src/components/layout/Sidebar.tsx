@@ -59,7 +59,15 @@ export default function Sidebar({ sections, tocLinks }: SidebarProps) {
               <ul className="space-y-1 border-l-2 border-gray-800 ml-3">
                 {tocLinks.map((link) => (
                   <li key={link.id}>
-                    <a href={`#${link.id}`} className="toc-link">
+                    <a
+                      href={`#${link.id}`}
+                      className="toc-link"
+                      onClick={(e) => {
+                        // The site uses HashRouter, so a plain #id link would change the route.
+                        e.preventDefault()
+                        document.getElementById(link.id)?.scrollIntoView({ behavior: 'smooth' })
+                      }}
+                    >
                       {link.label}
                     </a>
                   </li>

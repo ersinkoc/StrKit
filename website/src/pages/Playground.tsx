@@ -80,23 +80,43 @@ export default function Playground() {
         },
       }
 
-      // Remove import statements and create executable code
-      const executableCode = code
-        .replace(/import\s+.*?from\s+['"]@oxog\/strkit['"];?/g, '')
+      // Turn imports from @oxog/strkit into lookups on the loaded module,
+      // load the prototype extension on demand and drop any other imports.
+      const imported = new Set<string>()
+      const transformedCode = code
+        .replace(/import\s*\{([^}]*)\}\s*from\s*['"]@oxog\/strkit['"];?/g, (_m, names: string) => {
+          const bindings = names
+            .split(',')
+            .map((n) => n.trim())
+            .filter(Boolean)
+            .map((n) => {
+              const [orig, local] = n.split(/\s+as\s+/)
+              imported.add((local ?? orig).trim())
+              return local ? `${orig.trim()}: ${local.trim()}` : orig
+            })
+          return `const { ${bindings.join(', ')} } = strkit;`
+        })
+        .replace(/import\s*\*\s*as\s+(\w+)\s+from\s*['"]@oxog\/strkit['"];?/g, (_m, name: string) => {
+          imported.add(name)
+          return `const ${name} = strkit;`
+        })
+        .replace(/import\s*['"]@oxog\/strkit\/extend['"];?/g, "await import('/dist/extend.mjs');")
         .replace(/import\s+.*?from\s+['"].*?['"];?/g, '')
+
+      // `str` and `S` are available without an import
+      const implicit = ['str', 'S'].filter((name) => !imported.has(name))
+      const executableCode =
+        (implicit.length ? `const { ${implicit.join(', ')} } = strkit;\n` : '') + transformedCode
 
       // Load strkit from the dist folder
       // @ts-expect-error - Dynamic import from public folder
-      const strkit = await import('/dist/index.mjs') as { str: unknown; S: unknown }
+      const strkit = await import('/dist/index.mjs') as Record<string, unknown>
 
       // Create function with strkit in scope
       const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor
-      const fn = new AsyncFunction(
-        'console', 'str', 'S', 'strkit',
-        executableCode
-      )
+      const fn = new AsyncFunction('console', 'strkit', executableCode)
 
-      await fn(customConsole, strkit.str, strkit.S, strkit)
+      await fn(customConsole, strkit)
 
       const endTime = performance.now()
       setExecutionTime(endTime - startTime)
