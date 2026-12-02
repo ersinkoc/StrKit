@@ -35,7 +35,7 @@ export default function Navbar() {
               <span className="text-xl font-bold tracking-tight">StrKit</span>
             </Link>
             <span className="hidden sm:inline-flex items-center px-2.5 py-1 text-xs font-semibold bg-gradient-to-r from-primary-500/20 to-accent-500/20 text-primary-300 rounded-full border border-primary-500/20">
-              v1.1.1
+              v1.2.0
             </span>
           </div>
 
