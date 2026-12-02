@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `sanitizeFilename` (`str.sanitize.filename`, `S().filename()`) cut names to 255 UTF-16 code units, so non-ASCII names could still be up to 1020 bytes and fail with `ENAMETOOLONG` (filesystems limit names to 255 bytes). Names are now cut to at most 255 UTF-8 bytes, on a character boundary, so accented letters, emoji and ZWJ sequences are never split.
+- `sprintf` with both the `-` and `0` flags put the padding between the sign and the number (`sprintf('%-05d', -3)` returned `'-   3'`). As in C, `-` now overrides `0`: `'-3   '`.
+- `replaceAll` with an empty search string inserted the replacement between the two halves of a surrogate pair (`replaceAll('a😀b', '', '-')` returned broken UTF-16). It now inserts between code points: `'a-😀-b'`.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

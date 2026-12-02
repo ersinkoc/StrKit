@@ -426,4 +426,11 @@ describe('Manipulation Plugin', () => {
       expect(chars('')).toEqual([]);
     });
   });
+
+  describe('replaceAll with an empty search', () => {
+    it('inserts the replacement between code points, never inside a surrogate pair', () => {
+      expect(replaceAll('a😀b', '', '-')).toBe('a-😀-b');
+      expect(replaceAll('ab', '', '-')).toBe('a-b');
+    });
+  });
 });

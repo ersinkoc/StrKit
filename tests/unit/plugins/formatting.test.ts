@@ -277,4 +277,13 @@ describe('Formatting Plugin', () => {
       expect(formatNumber(12)).toBe('12');
     });
   });
+
+  describe('sprintf left alignment with zero flag', () => {
+    it('"-" overrides "0": signed values are padded on the right with spaces', () => {
+      expect(sprintf('%-05d|', -3)).toBe('-3   |');
+      expect(sprintf('%-+05d|', 3)).toBe('+3   |');
+      expect(sprintf('%-05.1f|', -1.25)).toBe('-1.3 |');
+      expect(sprintf('%05d', -3)).toBe('-0003');
+    });
+  });
 });

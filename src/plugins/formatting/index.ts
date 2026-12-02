@@ -136,7 +136,8 @@ export function sprintf(format: string, ...args: unknown[]): string {
         const padding = padChar.repeat(width - result.length);
 
         // For zero padding with sign, insert padding after sign
-        if (zeroPad && (result.startsWith('-') || result.startsWith('+') || result.startsWith(' '))) {
+        // ('-' overrides '0': a left-aligned value is padded with spaces on the right)
+        if (zeroPad && !leftAlign && (result.startsWith('-') || result.startsWith('+') || result.startsWith(' '))) {
           result = result[0] + padding + result.slice(1);
         } else if (leftAlign) {
           result = result + padding;

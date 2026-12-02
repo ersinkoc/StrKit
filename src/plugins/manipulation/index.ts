@@ -285,7 +285,9 @@ export function replaceAll(
   if (!input) return '';
 
   if (typeof search === 'string') {
-    return input.split(search).join(replacement);
+    // An empty search matches between characters; split by code point so a
+    // surrogate pair is never cut in half
+    return (search === '' ? splitChars(input) : input.split(search)).join(replacement);
   }
 
   // Ensure regex has global flag

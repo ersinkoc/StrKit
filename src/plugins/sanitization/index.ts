@@ -5,6 +5,23 @@
 
 import type { SlugifyOptions } from '../../core/types.js';
 import { getLocaleData, resolveLocale } from '../../core/locale.js';
+import { getByteLength, splitGraphemes } from '../../core/utils.js';
+
+/** Common filename length limit (ext4, APFS, ...) in UTF-8 bytes */
+const MAX_FILENAME_BYTES = 255;
+
+/** Cut `str` to at most `maxBytes` UTF-8 bytes without splitting a grapheme cluster */
+function truncateUtf8(str: string, maxBytes: number): string {
+  if (getByteLength(str) <= maxBytes) return str;
+  let result = '';
+  let bytes = 0;
+  for (const grapheme of splitGraphemes(str)) {
+    bytes += getByteLength(grapheme);
+    if (bytes > maxBytes) break;
+    result += grapheme;
+  }
+  return result;
+}
 
 /**
  * HTML entity map for escaping
@@ -269,14 +286,14 @@ export function sanitizeFilename(input: string): string {
   while (start < end && isTrimmable(cleaned[start]!)) start++;
   while (end > start && isTrimmable(cleaned[end - 1]!)) end--;
 
-  return cleaned
+  const collapsed = cleaned
     .slice(start, end)
     // Collapse multiple spaces
-    .replace(/\s+/g, ' ')
-    // Truncate to reasonable length (255 is common filesystem limit)
-    .slice(0, 255)
-    // Never leave half of a surrogate pair at the cut
-    .replace(/[\uD800-\uDBFF]$/, '');
+    .replace(/\s+/g, ' ');
+
+  // Filesystems limit names to 255 bytes, not 255 characters; cut on a
+  // grapheme boundary so no character (or surrogate pair) is split
+  return truncateUtf8(collapsed, MAX_FILENAME_BYTES);
 }
 
 /**

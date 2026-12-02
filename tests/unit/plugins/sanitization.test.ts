@@ -317,4 +317,14 @@ describe('Sanitization Plugin', () => {
       expect(transliterate('Héllo', 'xx')).toBe('Hello');
     });
   });
+
+  describe('sanitizeFilename length limit', () => {
+    it('cuts to 255 UTF-8 bytes on a character boundary', () => {
+      const accented = sanitizeFilename('é'.repeat(300) + '.txt');
+      expect(new TextEncoder().encode(accented).length).toBeLessThanOrEqual(255);
+      expect(accented).toBe('é'.repeat(127));
+      expect(sanitizeFilename('a'.repeat(253) + 'é')).toBe('a'.repeat(253) + 'é');
+      expect(sanitizeFilename('a'.repeat(250) + '👨‍👩‍👧')).toBe('a'.repeat(250));
+    });
+  });
 });
