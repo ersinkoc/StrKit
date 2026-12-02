@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-02
+
 ### Fixed
 
 - `insert` and `remove` indexed by UTF-16 code unit and could split an emoji into lone surrogates (`remove('😀abc', 0, 1)` left `'\ude00abc'`). Positions are now code point indexes, as in `splice`. A NaN position counts as 0, fractional positions and counts are truncated, and a NaN count removes nothing (`remove('abc', 1, NaN)` returned `'aabc'`). Negative positions still mean the start.

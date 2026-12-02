@@ -1,6 +1,6 @@
 {
   "name": "@oxog/strkit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "The ultimate zero-dependency string manipulation toolkit for JavaScript/TypeScript. 115+ methods across 10 categories with 4 flexible API styles, i18n support, and micro-kernel plugin architecture.",
   "author": "ersinkoc",
   "license": "MIT",
