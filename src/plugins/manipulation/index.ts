@@ -3,7 +3,12 @@
  * Provides methods for string manipulation operations
  */
 
-import { splitChars, splitGraphemes, reverseString, normalizeWhitespace } from '../../core/utils.js';
+import {
+  splitChars,
+  splitGraphemes,
+  reverseString,
+  normalizeWhitespace,
+} from '../../core/utils.js';
 import type { TruncateOptions } from '../../core/types.js';
 
 /**
@@ -11,7 +16,12 @@ import type { TruncateOptions } from '../../core/types.js';
  * Every code point of `chars` is treated literally (no ranges, no regex), and the
  * scan is linear in the input length.
  */
-function trimCodePoints(input: string, chars: string, fromStart: boolean, fromEnd: boolean): string {
+function trimCodePoints(
+  input: string,
+  chars: string,
+  fromStart: boolean,
+  fromEnd: boolean
+): string {
   const set = new Set(splitChars(chars));
   const points = splitChars(input);
   let startIndex = 0;
@@ -152,11 +162,7 @@ export function reverse(input: string): string {
  * @example truncate('hello world', 8) // 'hello...'
  * @example truncate('hello world', 8, { position: 'middle' }) // 'hel...ld'
  */
-export function truncate(
-  input: string,
-  length: number,
-  options?: TruncateOptions
-): string {
+export function truncate(input: string, length: number, options?: TruncateOptions): string {
   if (!input) return '';
 
   const chars = splitGraphemes(input);
@@ -275,11 +281,7 @@ export function remove(input: string, start: number, count: number): string {
  * Replace first occurrence
  * @example replace('hello', 'l', 'L') // 'heLlo'
  */
-export function replace(
-  input: string,
-  search: string | RegExp,
-  replacement: string
-): string {
+export function replace(input: string, search: string | RegExp, replacement: string): string {
   if (!input) return '';
   return input.replace(search, replacement);
 }
@@ -288,11 +290,7 @@ export function replace(
  * Replace all occurrences
  * @example replaceAll('hello', 'l', 'L') // 'heLLo'
  */
-export function replaceAll(
-  input: string,
-  search: string | RegExp,
-  replacement: string
-): string {
+export function replaceAll(input: string, search: string | RegExp, replacement: string): string {
   if (!input) return '';
 
   if (typeof search === 'string') {

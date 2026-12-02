@@ -77,9 +77,7 @@ export function paragraphCount(input: string): number {
   if (!input) return 0;
 
   // Split on double newlines (with optional extra whitespace)
-  const paragraphs = input
-    .split(/\n\s*\n/)
-    .filter((p) => p.trim().length > 0);
+  const paragraphs = input.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
 
   return paragraphs.length;
 }
@@ -127,10 +125,7 @@ export function entropy(input: string): number {
  * @example frequency('hello') // { h: 1, e: 1, l: 2, o: 1 }
  * @example frequency('hello world', { type: 'word' }) // { hello: 1, world: 1 }
  */
-export function frequency(
-  input: string,
-  options?: { type?: 'char' | 'word' }
-): FrequencyResult {
+export function frequency(input: string, options?: { type?: 'char' | 'word' }): FrequencyResult {
   if (!input) return {};
 
   const type = options?.type ?? 'char';
@@ -159,10 +154,7 @@ export function frequency(
  * Estimate reading time in minutes
  * @example readingTime('Lorem ipsum...') // time in minutes
  */
-export function readingTime(
-  input: string,
-  options?: { wordsPerMinute?: number }
-): number {
+export function readingTime(input: string, options?: { wordsPerMinute?: number }): number {
   if (!input) return 0;
 
   const wordsPerMinute = options?.wordsPerMinute ?? 200;
@@ -175,10 +167,7 @@ export function readingTime(
  * Estimate speaking time in minutes
  * @example speakingTime('Lorem ipsum...') // time in minutes
  */
-export function speakingTime(
-  input: string,
-  options?: { wordsPerMinute?: number }
-): number {
+export function speakingTime(input: string, options?: { wordsPerMinute?: number }): number {
   if (!input) return 0;
 
   const wordsPerMinute = options?.wordsPerMinute ?? 150;

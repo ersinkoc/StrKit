@@ -23,10 +23,14 @@ export const nl: StrKitLocale = {
   },
 
   transliterate: {
-    'ë': 'e', 'Ë': 'E',
-    'ï': 'i', 'Ï': 'I',
-    'ö': 'o', 'Ö': 'O',
-    'ü': 'u', 'Ü': 'U',
+    ë: 'e',
+    Ë: 'E',
+    ï: 'i',
+    Ï: 'I',
+    ö: 'o',
+    Ö: 'O',
+    ü: 'u',
+    Ü: 'U',
   },
 
   numbers: {

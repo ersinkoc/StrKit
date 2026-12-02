@@ -12,13 +12,13 @@ export const tr: StrKitLocale = {
   case: {
     // Turkish special uppercase mappings
     upper: {
-      'i': 'İ', // Dotted I
-      'ı': 'I', // Dotless I
+      i: 'İ', // Dotted I
+      ı: 'I', // Dotless I
     },
     // Turkish special lowercase mappings
     lower: {
-      'İ': 'i', // Dotted i
-      'I': 'ı', // Dotless i
+      İ: 'i', // Dotted i
+      I: 'ı', // Dotless i
     },
   },
 
@@ -30,18 +30,18 @@ export const tr: StrKitLocale = {
   },
 
   transliterate: {
-    'ç': 'c',
-    'Ç': 'C',
-    'ğ': 'g',
-    'Ğ': 'G',
-    'ı': 'i',
-    'İ': 'I',
-    'ö': 'o',
-    'Ö': 'O',
-    'ş': 's',
-    'Ş': 'S',
-    'ü': 'u',
-    'Ü': 'U',
+    ç: 'c',
+    Ç: 'C',
+    ğ: 'g',
+    Ğ: 'G',
+    ı: 'i',
+    İ: 'I',
+    ö: 'o',
+    Ö: 'O',
+    ş: 's',
+    Ş: 'S',
+    ü: 'u',
+    Ü: 'U',
   },
 
   numbers: {

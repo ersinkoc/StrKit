@@ -10,7 +10,7 @@ export const de: StrKitLocale = {
 
   case: {
     upper: {
-      'ß': 'SS',
+      ß: 'SS',
     },
     lower: {},
   },
@@ -28,13 +28,13 @@ export const de: StrKitLocale = {
   },
 
   transliterate: {
-    'ä': 'ae',
-    'Ä': 'Ae',
-    'ö': 'oe',
-    'Ö': 'Oe',
-    'ü': 'ue',
-    'Ü': 'Ue',
-    'ß': 'ss',
+    ä: 'ae',
+    Ä: 'Ae',
+    ö: 'oe',
+    Ö: 'Oe',
+    ü: 'ue',
+    Ü: 'Ue',
+    ß: 'ss',
   },
 
   numbers: {

@@ -67,7 +67,9 @@ class LocaleManager {
    */
   setLocale(code: string): void {
     if (!this.locales.has(code)) {
-      throw new Error(`Locale '${code}' not found. Available locales: ${this.getAvailableLocales().join(', ')}`);
+      throw new Error(
+        `Locale '${code}' not found. Available locales: ${this.getAvailableLocales().join(', ')}`
+      );
     }
     this.currentLocale = code;
   }

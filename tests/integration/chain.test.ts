@@ -33,20 +33,13 @@ describe('Chain API (S)', () => {
 
   describe('chaining', () => {
     it('should chain multiple operations', () => {
-      const result = S('  Hello World  ')
-        .trim()
-        .lower()
-        .camelCase()
-        .value;
+      const result = S('  Hello World  ').trim().lower().camelCase().value;
 
       expect(result).toBe('helloWorld');
     });
 
     it('should chain manipulation operations', () => {
-      const result = S('hello')
-        .upper()
-        .wrap('[', ']')
-        .value;
+      const result = S('hello').upper().wrap('[', ']').value;
 
       expect(result).toBe('[HELLO]');
     });

@@ -354,7 +354,9 @@ describe('Coverage Gap Tests', () => {
     });
 
     it('should handle hamming with different lengths', () => {
-      expect(() => str.similarity.hamming('abc', 'abcd')).toThrow('Hamming distance requires strings of equal length');
+      expect(() => str.similarity.hamming('abc', 'abcd')).toThrow(
+        'Hamming distance requires strings of equal length'
+      );
     });
 
     it('should handle hamming with equal length strings', () => {
@@ -413,7 +415,9 @@ describe('Coverage Gap Tests', () => {
 
   describe('Search Plugin - additional edge cases', () => {
     it('should handle findSimilar with threshold', () => {
-      const result = str.similarity.findSimilar('helo', ['hello', 'world', 'help'], { threshold: 0.5 });
+      const result = str.similarity.findSimilar('helo', ['hello', 'world', 'help'], {
+        threshold: 0.5,
+      });
       expect(result.length).toBeGreaterThan(0);
     });
 
@@ -454,10 +458,7 @@ describe('Coverage Gap Tests', () => {
 
   describe('Chain API - comprehensive method coverage', () => {
     it('should chain multiple case methods', () => {
-      const result = S('  HELLO WORLD  ')
-        .trim()
-        .camelCase()
-        .value;
+      const result = S('  HELLO WORLD  ').trim().camelCase().value;
       expect(result).toBe('helloWorld');
     });
 
@@ -468,10 +469,7 @@ describe('Coverage Gap Tests', () => {
     });
 
     it('should chain manipulation and formatting', () => {
-      const result = S('hello')
-        .padStart(10, '*')
-        .reverse()
-        .value;
+      const result = S('hello').padStart(10, '*').reverse().value;
       expect(result).toBe('olleh*****');
     });
 

@@ -24,13 +24,20 @@ export const es: StrKitLocale = {
   },
 
   transliterate: {
-    'á': 'a', 'Á': 'A',
-    'é': 'e', 'É': 'E',
-    'í': 'i', 'Í': 'I',
-    'ó': 'o', 'Ó': 'O',
-    'ú': 'u', 'Ú': 'U',
-    'ü': 'u', 'Ü': 'U',
-    'ñ': 'n', 'Ñ': 'N',
+    á: 'a',
+    Á: 'A',
+    é: 'e',
+    É: 'E',
+    í: 'i',
+    Í: 'I',
+    ó: 'o',
+    Ó: 'O',
+    ú: 'u',
+    Ú: 'U',
+    ü: 'u',
+    Ü: 'U',
+    ñ: 'n',
+    Ñ: 'N',
   },
 
   numbers: {
@@ -40,8 +47,6 @@ export const es: StrKitLocale = {
 
   ordinals: {
     default: 'o',
-    rules: [
-      [1, 'o'],
-    ],
+    rules: [[1, 'o']],
   },
 };

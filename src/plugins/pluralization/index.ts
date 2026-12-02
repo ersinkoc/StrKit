@@ -149,7 +149,10 @@ const uncountables: Set<string> = new Set([
  */
 const customPluralRules: Array<[RegExp, string]> = [];
 const customIrregulars: Record<string, string> = Object.create(null) as Record<string, string>;
-const customReversedIrregulars: Record<string, string> = Object.create(null) as Record<string, string>;
+const customReversedIrregulars: Record<string, string> = Object.create(null) as Record<
+  string,
+  string
+>;
 const customUncountables: Set<string> = new Set();
 
 /**

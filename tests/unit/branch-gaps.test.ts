@@ -52,9 +52,12 @@ describe('branch gaps', () => {
       headerCase,
     };
 
-    it.each(Object.entries(converters))('%s returns "" for input without words', (_name, convert) => {
-      expect(convert('--- !!! ___')).toBe('');
-    });
+    it.each(Object.entries(converters))(
+      '%s returns "" for input without words',
+      (_name, convert) => {
+        expect(convert('--- !!! ___')).toBe('');
+      }
+    );
 
     it('uses locale-aware casing when a locale is given', () => {
       expect(camelCase('IŞIK ılık', { locale: 'tr' })).toBe('ışıkIlık');
@@ -121,7 +124,10 @@ describe('branch gaps', () => {
       expect(findSimilar('apple', holes).map((r) => r.index)).toEqual([1]);
       expect(bestMatch('apple', ['zzzzz'], { threshold: 0.9 })).toBeNull();
       expect(findSimilar('apple', [])).toEqual([]);
-      expect(findSimilar('apple', ['apple', 'zzzzz']).map((r) => r.match)).toEqual(['apple', 'zzzzz']);
+      expect(findSimilar('apple', ['apple', 'zzzzz']).map((r) => r.match)).toEqual([
+        'apple',
+        'zzzzz',
+      ]);
     });
   });
 

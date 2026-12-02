@@ -137,7 +137,11 @@ export function sprintf(format: string, ...args: unknown[]): string {
 
         // For zero padding with sign, insert padding after sign
         // ('-' overrides '0': a left-aligned value is padded with spaces on the right)
-        if (zeroPad && !leftAlign && (result.startsWith('-') || result.startsWith('+') || result.startsWith(' '))) {
+        if (
+          zeroPad &&
+          !leftAlign &&
+          (result.startsWith('-') || result.startsWith('+') || result.startsWith(' '))
+        ) {
           result = result[0] + padding + result.slice(1);
         } else if (leftAlign) {
           result = result + padding;

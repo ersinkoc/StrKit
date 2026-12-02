@@ -21,18 +21,24 @@ export const it: StrKitLocale = {
       [/$/, 'i'],
     ],
     irregulars: {
-      'uomo': 'uomini',
+      uomo: 'uomini',
     },
     uncountables: [],
   },
 
   transliterate: {
-    'à': 'a', 'À': 'A',
-    'è': 'e', 'È': 'E',
-    'é': 'e', 'É': 'E',
-    'ì': 'i', 'Ì': 'I',
-    'ò': 'o', 'Ò': 'O',
-    'ù': 'u', 'Ù': 'U',
+    à: 'a',
+    À: 'A',
+    è: 'e',
+    È: 'E',
+    é: 'e',
+    É: 'E',
+    ì: 'i',
+    Ì: 'I',
+    ò: 'o',
+    Ò: 'O',
+    ù: 'u',
+    Ù: 'U',
   },
 
   numbers: {

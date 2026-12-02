@@ -57,7 +57,22 @@ describe('Locale Module', () => {
 
     it('should include all 14 locales', () => {
       const locales = getAvailableLocales();
-      const expected = ['en', 'tr', 'de', 'fr', 'es', 'pt', 'it', 'nl', 'pl', 'ru', 'ar', 'zh', 'ja', 'ko'];
+      const expected = [
+        'en',
+        'tr',
+        'de',
+        'fr',
+        'es',
+        'pt',
+        'it',
+        'nl',
+        'pl',
+        'ru',
+        'ar',
+        'zh',
+        'ja',
+        'ko',
+      ];
       for (const locale of expected) {
         expect(locales).toContain(locale);
       }

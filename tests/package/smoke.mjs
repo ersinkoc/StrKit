@@ -1,6 +1,16 @@
 // Runs against the installed npm archive (see scripts/check-package.mjs).
 import assert from 'node:assert/strict';
-import { S, str, setLocale, registerPlugin, reverse, truncate, slugify, template, unescapeHtml } from '@oxog/strkit';
+import {
+  S,
+  str,
+  setLocale,
+  registerPlugin,
+  reverse,
+  truncate,
+  slugify,
+  template,
+  unescapeHtml,
+} from '@oxog/strkit';
 import '@oxog/strkit/extend';
 import manifest from '@oxog/strkit/package.json' with { type: 'json' };
 

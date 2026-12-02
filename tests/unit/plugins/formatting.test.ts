@@ -33,7 +33,11 @@ describe('Formatting Plugin', () => {
 
     it('should handle custom delimiters', () => {
       expect(
-        template('Hello, <%= name %>!', { name: 'World' }, { openDelimiter: '<%=', closeDelimiter: '%>' })
+        template(
+          'Hello, <%= name %>!',
+          { name: 'World' },
+          { openDelimiter: '<%=', closeDelimiter: '%>' }
+        )
       ).toBe('Hello, World!');
     });
 

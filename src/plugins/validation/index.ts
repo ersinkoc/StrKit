@@ -278,11 +278,7 @@ export function isLowerCase(input: string): boolean {
  * Check if string contains a substring
  * @example contains('hello world', 'world') // true
  */
-export function contains(
-  input: string,
-  search: string,
-  options?: StrKitOptions
-): boolean {
+export function contains(input: string, search: string, options?: StrKitOptions): boolean {
   if (!input || !search) return false;
 
   if (options?.caseSensitive === false) {
@@ -315,11 +311,7 @@ export function endsWith(input: string, search: string): boolean {
  * @example equals('hello', 'hello') // true
  * @example equals('Hello', 'hello', { caseSensitive: false }) // true
  */
-export function equals(
-  input: string,
-  other: string,
-  options?: StrKitOptions
-): boolean {
+export function equals(input: string, other: string, options?: StrKitOptions): boolean {
   if (input === other) return true;
   if (input === null || input === undefined || other === null || other === undefined) {
     return false;

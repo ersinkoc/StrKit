@@ -21,12 +21,7 @@ export type { StrKitChain } from './core/chain.js';
 export { str } from './namespace.js';
 
 // Export locale utilities
-export {
-  setLocale,
-  getLocale,
-  registerLocale,
-  getAvailableLocales,
-} from './core/locale.js';
+export { setLocale, getLocale, registerLocale, getAvailableLocales } from './core/locale.js';
 
 // Export plugin utilities
 export { registerPlugin, getPlugins, hasPlugin } from './core/kernel.js';

@@ -125,9 +125,7 @@ class StrKitKernelImpl implements StrKitKernel {
     if (plugin.dependencies) {
       for (const dep of plugin.dependencies) {
         if (!this.plugins.has(dep)) {
-          throw new Error(
-            `Plugin '${plugin.name}' depends on '${dep}' which is not registered`
-          );
+          throw new Error(`Plugin '${plugin.name}' depends on '${dep}' which is not registered`);
         }
       }
     }

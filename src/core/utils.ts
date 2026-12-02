@@ -31,7 +31,9 @@ function getGraphemeSegmenter(): GraphemeSegmenter | null {
         ? (Intl as unknown as { Segmenter?: SegmenterConstructor }).Segmenter
         : undefined;
     graphemeSegmenter =
-      typeof Segmenter === 'function' ? new Segmenter(undefined, { granularity: 'grapheme' }) : null;
+      typeof Segmenter === 'function'
+        ? new Segmenter(undefined, { granularity: 'grapheme' })
+        : null;
   }
   return graphemeSegmenter;
 }

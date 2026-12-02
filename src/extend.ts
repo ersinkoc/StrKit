@@ -370,7 +370,10 @@ String.prototype.transliterate = function (locale?: string): string {
 };
 
 // Formatting methods
-String.prototype.template = function (data: Record<string, unknown>, options?: TemplateOptions): string {
+String.prototype.template = function (
+  data: Record<string, unknown>,
+  options?: TemplateOptions
+): string {
   return formattingPlugin.template(this.toString(), data, options);
 };
 

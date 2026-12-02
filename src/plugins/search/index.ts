@@ -10,11 +10,7 @@ import type { StrKitOptions, SearchOptions } from '../../core/types.js';
  * @example contains('hello world', 'world') // true
  * @example contains('Hello World', 'world', { caseSensitive: false }) // true
  */
-export function contains(
-  input: string,
-  search: string,
-  options?: StrKitOptions
-): boolean {
+export function contains(input: string, search: string, options?: StrKitOptions): boolean {
   if (!input || search === undefined || search === null) return false;
   if (search === '') return true;
 
@@ -48,11 +44,7 @@ export function endsWith(input: string, search: string): boolean {
  * @example indexOf('hello world', 'o') // 4
  * @example indexOf('hello world', 'o', { fromIndex: 5 }) // 7
  */
-export function indexOf(
-  input: string,
-  search: string,
-  options?: SearchOptions
-): number {
+export function indexOf(input: string, search: string, options?: SearchOptions): number {
   if (!input || search === undefined || search === null) return -1;
 
   const fromIndex = options?.fromIndex ?? 0;
@@ -68,11 +60,7 @@ export function indexOf(
  * Find the last index of a substring
  * @example lastIndexOf('hello world', 'o') // 7
  */
-export function lastIndexOf(
-  input: string,
-  search: string,
-  options?: SearchOptions
-): number {
+export function lastIndexOf(input: string, search: string, options?: SearchOptions): number {
   if (!input || search === undefined || search === null) return -1;
 
   const fromIndex = options?.fromIndex;
@@ -95,11 +83,7 @@ export function lastIndexOf(
  * @example countOccurrences('abracadabra', 'a') // 5
  * @example countOccurrences('hello hello', 'hello') // 2
  */
-export function countOccurrences(
-  input: string,
-  search: string,
-  options?: StrKitOptions
-): number {
+export function countOccurrences(input: string, search: string, options?: StrKitOptions): number {
   if (!input || !search) return 0;
 
   let str = input;
@@ -125,11 +109,7 @@ export function countOccurrences(
  * Get all positions of a substring
  * @example positions('abracadabra', 'a') // [0, 3, 5, 7, 10]
  */
-export function positions(
-  input: string,
-  search: string,
-  options?: StrKitOptions
-): number[] {
+export function positions(input: string, search: string, options?: StrKitOptions): number[] {
   if (!input || !search) return [];
 
   let str = input;

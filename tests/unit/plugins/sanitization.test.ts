@@ -116,9 +116,7 @@ describe('Sanitization Plugin', () => {
     });
 
     it('should escape all regex metacharacters', () => {
-      expect(escapeRegex('.*+?^${}()|[]\\')).toBe(
-        '\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\'
-      );
+      expect(escapeRegex('.*+?^${}()|[]\\')).toBe('\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\');
     });
 
     it('should handle empty string', () => {

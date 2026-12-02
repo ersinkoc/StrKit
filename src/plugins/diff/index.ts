@@ -386,10 +386,7 @@ function diffOps(oldArr: string[], newArr: string[]): DiffResult[] {
       if (oldArr[i - 1] === newArr[j - 1]) {
         lcsMatrix[i]![j] = (lcsMatrix[i - 1]?.[j - 1] ?? 0) + 1;
       } else {
-        lcsMatrix[i]![j] = Math.max(
-          lcsMatrix[i - 1]?.[j] ?? 0,
-          lcsMatrix[i]?.[j - 1] ?? 0
-        );
+        lcsMatrix[i]![j] = Math.max(lcsMatrix[i - 1]?.[j] ?? 0, lcsMatrix[i]?.[j - 1] ?? 0);
       }
     }
   }
