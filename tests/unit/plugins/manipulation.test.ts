@@ -433,4 +433,18 @@ describe('Manipulation Plugin', () => {
       expect(replaceAll('ab', '', '-')).toBe('a-b');
     });
   });
+
+  describe('insert/remove positions', () => {
+    it('index by code point, so surrogate pairs are never split', () => {
+      expect(insert('😀b', 1, 'X')).toBe('😀Xb');
+      expect(remove('😀abc', 0, 1)).toBe('abc');
+      expect(remove('a😀bc', 1, 1)).toBe('abc');
+    });
+
+    it('treat a NaN position as 0 and a NaN count as nothing to remove', () => {
+      expect(remove('abc', 1, NaN)).toBe('abc');
+      expect(remove('abc', NaN, 1)).toBe('bc');
+      expect(insert('abc', NaN, 'X')).toBe('Xabc');
+    });
+  });
 });

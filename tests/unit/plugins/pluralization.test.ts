@@ -155,4 +155,15 @@ describe('Pluralization Plugin', () => {
       expect(pluralize('software')).toBe('software');
     });
   });
+
+  describe('words ending in a single z', () => {
+    it('double the z after a short vowel (quiz, whiz, fez)', () => {
+      expect(pluralize('quiz')).toBe('quizzes');
+      expect(pluralize('whiz')).toBe('whizzes');
+      expect(pluralize('fez')).toBe('fezzes');
+      expect(singularize('quizzes')).toBe('quiz');
+      expect(pluralize('waltz')).toBe('waltzes');
+      expect(singularize('buzzes')).toBe('buzz');
+    });
+  });
 });

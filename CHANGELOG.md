@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `insert` and `remove` indexed by UTF-16 code unit and could split an emoji into lone surrogates (`remove('😀abc', 0, 1)` left `'\ude00abc'`). Positions are now code point indexes, as in `splice`. A NaN position counts as 0, fractional positions and counts are truncated, and a NaN count removes nothing (`remove('abc', 1, NaN)` returned `'aabc'`). Negative positions still mean the start.
+- `sanitizeFilename` left Windows device names as they were, so `'CON'`, `'nul.txt'` or `'COM1.tar.gz'` would open a device on Windows. Reserved names (CON, PRN, AUX, NUL, COM0–9, LPT0–9 and COM/LPT¹²³, in any case, with or without an extension) are now prefixed with `_`: `'con.txt'` → `'_con.txt'`.
+- `pluralize('quiz')` returned `'quizes'`. A single `z` after a short vowel is now doubled: `quiz` → `quizzes`, `whiz` → `whizzes`, `fez` → `fezzes` (and `singularize` reverses them). `buzz`, `waltz` and `topaz` are unchanged.
+- `isEmail` accepted local parts with a leading, trailing or doubled dot (`'.a@x.com'`, `'a.@x.com'`, `'a..b@x.com'`). They are now rejected.
 - `sanitizeFilename` (`str.sanitize.filename`, `S().filename()`) cut names to 255 UTF-16 code units, so non-ASCII names could still be up to 1020 bytes and fail with `ENAMETOOLONG` (filesystems limit names to 255 bytes). Names are now cut to at most 255 UTF-8 bytes, on a character boundary, so accented letters, emoji and ZWJ sequences are never split.
 - `sprintf` with both the `-` and `0` flags put the padding between the sign and the number (`sprintf('%-05d', -3)` returned `'-   3'`). As in C, `-` now overrides `0`: `'-3   '`.
 - `replaceAll` with an empty search string inserted the replacement between the two halves of a surrogate pair (`replaceAll('a😀b', '', '-')` returned broken UTF-16). It now inserts between code points: `'a-😀-b'`.

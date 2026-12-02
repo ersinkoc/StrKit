@@ -237,27 +237,38 @@ export function splice(
 }
 
 /**
- * Insert string at position
+ * Position argument as a code point index: NaN is 0, fractions are truncated and
+ * the result is clamped to [0, length] (negative positions mean the start).
+ */
+function clampPosition(position: number, length: number): number {
+  const integer = Number.isNaN(position) ? 0 : Math.trunc(position);
+  return Math.min(Math.max(integer, 0), length);
+}
+
+/**
+ * Insert string at position (a code point index, like `splice`)
  * @example insert('hello', 2, 'XY') // 'heXYllo'
  */
 export function insert(input: string, index: number, str: string): string {
   if (!input) return str;
-  if (index <= 0) return str + input;
-  if (index >= input.length) return input + str;
 
-  return input.slice(0, index) + str + input.slice(index);
+  const chars = splitChars(input);
+  const at = clampPosition(index, chars.length);
+  return chars.slice(0, at).join('') + str + chars.slice(at).join('');
 }
 
 /**
- * Remove characters from string
+ * Remove `count` code points starting at `start` (like `splice`); a NaN,
+ * zero or negative count removes nothing
  * @example remove('hello', 1, 3) // 'ho'
  */
 export function remove(input: string, start: number, count: number): string {
   if (!input) return '';
-  if (start < 0) start = 0;
-  if (count <= 0) return input;
+  if (!(count > 0)) return input;
 
-  return input.slice(0, start) + input.slice(start + count);
+  const chars = splitChars(input);
+  const from = clampPosition(start, chars.length);
+  return chars.slice(0, from).join('') + chars.slice(from + Math.trunc(count)).join('');
 }
 
 /**

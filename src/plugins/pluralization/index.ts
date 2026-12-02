@@ -25,6 +25,9 @@ const pluralRules: Array<[RegExp, string]> = [
   // Words ending in -on -> -a (Greek)
   [/(criteri|phenomen)on$/i, '$1a'],
 
+  // A single z after a short vowel is doubled: quiz -> quizzes, whiz -> whizzes, fez -> fezzes
+  [/\b(qui|whi|wi|fe|bi)(z)$/i, '$1$2$2es'],
+
   // Sibilants: -s, -ss, -sh, -ch, -x, -z -> -es
   [/(s|ss|sh|ch|x|z)$/i, '$1es'],
 
@@ -47,6 +50,7 @@ const pluralRules: Array<[RegExp, string]> = [
 const singularRules: Array<[RegExp, string]> = [
   // Plural -> singular
   [/ies$/i, 'y'],
+  [/\b(qui|whi|wi|fe|bi)(z)zes$/i, '$1$2'],
   [/(ss|sh|ch|x|z)es$/i, '$1'],
   [/ves$/i, 'f'],
   [/([^aeiou])oes$/i, '$1o'],

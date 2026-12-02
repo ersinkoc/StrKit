@@ -25,6 +25,8 @@ export function isEmail(input: string): boolean {
 
   if (!local || !domain) return false;
   if (local.length > 64) return false;
+  // Dot-atom local part: dots only between characters, never two in a row
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
   if (domain.length > 253) return false;
   if (!domain.includes('.')) return false;
 

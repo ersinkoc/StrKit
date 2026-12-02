@@ -319,4 +319,13 @@ describe('Validation Plugin', () => {
       expect(matches('', /\w+/)).toBe(false);
     });
   });
+
+  describe('isEmail local part dots', () => {
+    it('rejects leading, trailing and consecutive dots', () => {
+      expect(isEmail('a..b@example.com')).toBe(false);
+      expect(isEmail('.a@example.com')).toBe(false);
+      expect(isEmail('a.@example.com')).toBe(false);
+      expect(isEmail('first.last@example.com')).toBe(true);
+    });
+  });
 });

@@ -327,4 +327,15 @@ describe('Sanitization Plugin', () => {
       expect(sanitizeFilename('a'.repeat(250) + '👨‍👩‍👧')).toBe('a'.repeat(250));
     });
   });
+
+  describe('sanitizeFilename Windows device names', () => {
+    it('prefixes reserved names with "_", in any case and with any extension', () => {
+      expect(sanitizeFilename('CON')).toBe('_CON');
+      expect(sanitizeFilename('con.txt')).toBe('_con.txt');
+      expect(sanitizeFilename('COM1.tar.gz')).toBe('_COM1.tar.gz');
+      expect(sanitizeFilename('lpt9')).toBe('_lpt9');
+      expect(sanitizeFilename('console.txt')).toBe('console.txt');
+      expect(sanitizeFilename('COM10')).toBe('COM10');
+    });
+  });
 });

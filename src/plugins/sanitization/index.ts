@@ -7,6 +7,12 @@ import type { SlugifyOptions } from '../../core/types.js';
 import { getLocaleData, resolveLocale } from '../../core/locale.js';
 import { getByteLength, splitGraphemes } from '../../core/utils.js';
 
+/**
+ * Windows device names, reserved with any extension and in any letter case
+ * (CON, PRN, AUX, NUL, COM0-9, LPT0-9, and COM/LPT with superscript 1-3)
+ */
+const WINDOWS_RESERVED_NAME = /^(?:con|prn|aux|nul|com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3])(?:\.|$)/i;
+
 /** Common filename length limit (ext4, APFS, ...) in UTF-8 bytes */
 const MAX_FILENAME_BYTES = 255;
 
@@ -291,9 +297,12 @@ export function sanitizeFilename(input: string): string {
     // Collapse multiple spaces
     .replace(/\s+/g, ' ');
 
+  // A Windows device name (with or without extension) opens the device instead of a file
+  const safe = WINDOWS_RESERVED_NAME.test(collapsed) ? `_${collapsed}` : collapsed;
+
   // Filesystems limit names to 255 bytes, not 255 characters; cut on a
   // grapheme boundary so no character (or surrogate pair) is split
-  return truncateUtf8(collapsed, MAX_FILENAME_BYTES);
+  return truncateUtf8(safe, MAX_FILENAME_BYTES);
 }
 
 /**
