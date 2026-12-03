@@ -256,4 +256,17 @@ describe('Case Plugin', () => {
       expect(decapitalize('')).toBe('');
     });
   });
+
+  describe('letters written with combining marks (NFD)', () => {
+    it('keeps camelCase boundaries after a decomposed accented letter', () => {
+      expect(kebabCase('cafe\u0301Bar').normalize('NFC')).toBe('café-bar');
+      expect(snakeCase('cafe\u0301Bar').normalize('NFC')).toBe('café_bar');
+      expect(camelCase('cafe\u0301Bar').normalize('NFC')).toBe('caféBar');
+      expect(sentenceCase('cafe\u0301Bar').normalize('NFC')).toBe('Café bar');
+    });
+
+    it('splits an acronym from a word that starts with a decomposed letter', () => {
+      expect(kebabCase('E\u0301TATE\u0301tude').normalize('NFC')).toBe('état-étude');
+    });
+  });
 });

@@ -130,10 +130,10 @@ export function splitWords(str: string): string[] {
       // Apostrophes join a word ("don't" -> "dont") instead of splitting it
       .replace(/['\u2019]/g, '')
       // Handle camelCase and PascalCase boundaries (any script)
-      .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2')
+      .replace(/([\p{Ll}\p{N}]\p{M}*)(\p{Lu})/gu, '$1 $2')
       // Handle consecutive uppercase followed by lowercase (e.g., XMLParser -> XML Parser).
       // A single upper-case letter before the boundary is enough, which keeps this linear.
-      .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1 $2')
+      .replace(/(\p{Lu}\p{M}*)(\p{Lu}\p{M}*\p{Ll})/gu, '$1 $2')
       // Everything that is not a letter, combining mark or digit separates words
       .split(/[^\p{L}\p{M}\p{N}]+/u)
       // Filter out empty strings

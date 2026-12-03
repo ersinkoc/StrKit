@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Case conversions (`camelCase`, `kebabCase`, `snakeCase`, `pascalCase`, `sentenceCase`, ...) missed the word boundary after a letter written with a combining mark, so decomposed (NFD) input gave a different result from the same text in NFC: `kebabCase('cafe\u0301Bar')` returned `'cafe\u0301bar'` instead of `'cafe\u0301-bar'`.
+
 ## [1.3.1] - 2026-12-02
 
 ## [1.3.0] - 2026-12-02
