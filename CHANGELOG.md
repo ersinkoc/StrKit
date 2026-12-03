@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-03
+
 ### Fixed
 
 - `singularize` turned plurals of nouns that end in `s` into non-words and cut the `s` off singular nouns: `buses` → `'buse'`, `lenses` → `'lense'`, `databases` → `'databasis'`, `class` → `'clas'`, `analysis` → `'analysi'` (so `isPlural('class')` was `true`). It now returns `bus`, `lens`, `database`, and leaves `class`, `alias`, `lens` and irregular singulars such as `analysis` unchanged. `houses`, `abuses` and `excuses` still give `house`, `abuse` and `excuse`.
