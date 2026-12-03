@@ -89,10 +89,41 @@ describe('Pluralization Plugin', () => {
       expect(singularize('cities')).toBe('city');
     });
 
-    // Note: -ves to -fe transformation is not fully implemented
-    // it('should handle -ves endings', () => {
-    //   expect(singularize('knives')).toBe('knife');
-    // });
+    it('should handle -ves endings', () => {
+      expect(singularize('knives')).toBe('knife');
+      expect(singularize('wives')).toBe('wife');
+      expect(singularize('lives')).toBe('life');
+      expect(singularize('wolves')).toBe('wolf');
+      expect(singularize('archives')).toBe('archive');
+      expect(singularize('directives')).toBe('directive');
+      expect(singularize('moves')).toBe('move');
+    });
+
+    it('should handle -ie nouns', () => {
+      expect(singularize('cookies')).toBe('cookie');
+      expect(singularize('movies')).toBe('movie');
+      expect(singularize('ties')).toBe('tie');
+      expect(singularize('spies')).toBe('spy');
+      expect(singularize('cities')).toBe('city');
+    });
+
+    it('should handle nouns that end in s', () => {
+      expect(singularize('buses')).toBe('bus');
+      expect(singularize('gases')).toBe('gas');
+      expect(singularize('lenses')).toBe('lens');
+      expect(singularize('campuses')).toBe('campus');
+      expect(singularize('databases')).toBe('database');
+      expect(singularize('houses')).toBe('house');
+      expect(singularize('abuses')).toBe('abuse');
+      expect(singularize('bus')).toBe('bus');
+      expect(singularize('class')).toBe('class');
+      expect(singularize('alias')).toBe('alias');
+      expect(singularize('analysis')).toBe('analysis');
+      expect(isPlural('class')).toBe(false);
+      for (const word of ['bus', 'gas', 'lens', 'class', 'knife', 'cookie', 'movie', 'archive']) {
+        expect(singularize(pluralize(word))).toBe(word);
+      }
+    });
 
     it('should handle uncountable nouns', () => {
       expect(singularize('information')).toBe('information');

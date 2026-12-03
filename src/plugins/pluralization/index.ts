@@ -49,19 +49,30 @@ const pluralRules: Array<[RegExp, string]> = [
  */
 const singularRules: Array<[RegExp, string]> = [
   // Plural -> singular
+  // -ie nouns that the -ies rule would turn into non-words: ties -> tie, movies -> movie
+  [/\b([a-z]|mov|cook|zomb|rook|calor|hipp|goal|hood|newb|freeb|brown|smooth)ies$/i, '$1ie'],
   [/ies$/i, 'y'],
   [/\b(qui|whi|wi|fe|bi)(z)zes$/i, '$1$2'],
   [/(ss|sh|ch|x|z)es$/i, '$1'],
+  // Nouns already ending in s take -es: buses -> bus, lenses -> lens
+  [
+    /\b((?:mini|omni)?bus|gas|lens|atlas|canvas|iris|bonus|campus|census|circus|chorus|genius|virus|walrus|surplus|sinus|apparatus|prospectus|consensus)es$/i,
+    '$1',
+  ],
+  [/(hive|tive|move)s$/i, '$1'],
+  [/(kni|wi|\bli)ves$/i, '$1fe'],
   [/ves$/i, 'f'],
   [/([^aeiou])oes$/i, '$1o'],
   [/([ti])a$/i, '$1um'],
-  [/((a)naly|(b)a|(d)iagno|(p)arenthe|(p)rogno|(s)ynop|(t)he)ses$/i, '$1$2sis'],
+  [/((a)naly|\b(b)a|(d)iagno|(p)arenthe|(p)rogno|(s)ynop|(t)he)ses$/i, '$1$2sis'],
   [/(^analy)ses$/i, '$1sis'],
   [/([^f])ves$/i, '$1fe'],
-  [/(hive|tive|move)s$/i, '$1'],
   [/(alias|status)es$/i, '$1'],
   [/(ax|test)es$/i, '$1is'],
   [/(us)$/i, '$1'],
+  // Singular words that end in s stay as they are: class, lens, alias
+  [/(ss)$/i, '$1'],
+  [/\b(alias|atlas|axis|canvas|gas|iris|lens)$/i, '$1'],
   [/(octop|vir)i$/i, '$1us'],
   [/(cris|ax|test)es$/i, '$1is'],
   [/s$/i, ''],
@@ -228,6 +239,14 @@ export function singularize(word: string, _options?: StrKitOptions): string {
     lookup(customReversedIrregulars, lowerWord) ?? lookup(reversedIrregulars, lowerWord);
   if (irregular !== undefined) {
     return preserveCase(word, irregular);
+  }
+
+  // An irregular singular is already singular: analysis, basis, thesis
+  if (
+    lookup(customIrregulars, lowerWord) !== undefined ||
+    lookup(irregulars, lowerWord) !== undefined
+  ) {
+    return word;
   }
 
   // Apply singularization rules

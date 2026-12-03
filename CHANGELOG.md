@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `singularize` turned plurals of nouns that end in `s` into non-words and cut the `s` off singular nouns: `buses` → `'buse'`, `lenses` → `'lense'`, `databases` → `'databasis'`, `class` → `'clas'`, `analysis` → `'analysi'` (so `isPlural('class')` was `true`). It now returns `bus`, `lens`, `database`, and leaves `class`, `alias`, `lens` and irregular singulars such as `analysis` unchanged. `houses`, `abuses` and `excuses` still give `house`, `abuse` and `excuse`.
+- `singularize` gave non-words for several `-ves` and `-ie` plurals: `knives` → `'knif'`, `archives` → `'archif'`, `moves` → `'mof'`, `cookies` → `'cooky'`, `movies` → `'movy'`, `ties` → `'ty'`. These now give `knife`, `archive`, `move`, `cookie`, `movie` and `tie` (and `wife`, `life`, words ending in `-tive`, and other common `-ie` nouns). `wolves`, `leaves`, `cities` and `spies` are unchanged.
 - Case conversions (`camelCase`, `kebabCase`, `snakeCase`, `pascalCase`, `sentenceCase`, ...) missed the word boundary after a letter written with a combining mark, so decomposed (NFD) input gave a different result from the same text in NFC: `kebabCase('cafe\u0301Bar')` returned `'cafe\u0301bar'` instead of `'cafe\u0301-bar'`.
 
 ## [1.3.1] - 2026-12-02
